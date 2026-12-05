@@ -18,8 +18,10 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,san
 header{background:linear-gradient(135deg,#1e3a8a 0%,#1a56db 50%,#2563eb 100%);color:#fff;padding:10px 16px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:20;box-shadow:0 2px 12px rgba(26,86,219,.35)}
 header h1{font-size:18px;margin:0;flex:1;font-weight:700;letter-spacing:.3px}
 header .sync{font-size:12px;opacity:.9;background:rgba(255,255,255,.18);padding:3px 10px;border-radius:20px}
-nav{display:flex;gap:2px;overflow-x:auto;background:#fff;border-bottom:2px solid var(--line);padding:4px 6px;position:sticky;top:48px;z-index:19;box-shadow:0 2px 8px rgba(0,0,0,.04)}
-nav button{border:0;background:none;padding:8px 13px;border-radius:8px;font-size:13.5px;white-space:nowrap;color:var(--mute);cursor:pointer;font-weight:500;transition:all .15s}
+header .ver{font-size:10px;opacity:.65;background:rgba(255,255,255,.12);padding:2px 7px;border-radius:10px;border:1px solid rgba(255,255,255,.2);margin-right:2px;letter-spacing:.3px;white-space:nowrap}
+nav{display:flex;gap:2px;overflow-x:auto;background:#fff;border-bottom:2px solid var(--line);padding:4px 6px;position:sticky;top:48px;z-index:19;box-shadow:0 2px 8px rgba(0,0,0,.04);scrollbar-width:none;-ms-overflow-style:none}
+nav::-webkit-scrollbar{display:none}
+nav button{border:0;background:none;padding:7px 11px;border-radius:8px;font-size:12.5px;white-space:nowrap;color:var(--mute);cursor:pointer;font-weight:500;transition:all .15s;flex-shrink:0}
 nav button:hover{background:#f1f5f9;color:var(--ink)}
 nav button.on{background:linear-gradient(135deg,#1a56db,#2563eb);color:#fff;font-weight:600;box-shadow:0 2px 8px rgba(26,86,219,.3)}
 main{padding:16px;max-width:1200px;margin:auto}
@@ -269,7 +271,7 @@ td.bb{white-space:nowrap}
 </style>
 </head>
 <body>
-<header><img src="icon-192.png" alt="" class="logo" onerror="this.style.display='none'"><h1>Keshavv Products <span style="font-size:12px;opacity:.7;font-weight:400">· Kalesar Farms & DePal</span></h1><span class="sync" id="syncSt">Local</span><button class="btn sm sec" id="outBtn" style="display:none" onclick="logout()">Logout</button></header>
+<header><img src="icon-192.png" alt="" class="logo" onerror="this.style.display='none'"><h1>Keshavv Products <span style="font-size:12px;opacity:.7;font-weight:400">· Kalesar Farms & DePal</span></h1><span class="ver">v2.1</span><span class="sync" id="syncSt">Local</span><button class="btn sm sec" id="outBtn" style="display:none" onclick="logout()">Logout</button></header>
 <div id="login" class="card" style="max-width:420px;margin:70px auto;text-align:center;padding:36px 28px;border-radius:20px;box-shadow:0 8px 40px rgba(26,86,219,.13)">
   <div style="width:72px;height:72px;background:linear-gradient(135deg,#1e3a8a,#2563eb);border-radius:18px;margin:0 auto 20px;display:flex;align-items:center;justify-content:center">
     <span style="font-size:36px">🫙</span>
