@@ -110,6 +110,7 @@ input:focus,select:focus,textarea:focus{border-color:#1a56db;box-shadow:0 0 0 3p
   header .logo{width:26px;height:26px}
   #outBtn{padding:5px 9px!important;font-size:12px!important;min-height:32px!important}
   .hdr-icon{width:34px;height:34px;font-size:16px}
+  #hdrVerLine{display:none}
 }
 /* Hide bottom nav when any overlay/dialog is open */
 body.modal-open #bnav{display:none!important}
@@ -363,7 +364,7 @@ td.bb{white-space:nowrap}
 </style>
 </head>
 <body>
-<header><img src="icon-192.png" alt="" class="logo" onerror="this.style.display='none'"><h1>Keshavv Products <span style="font-size:12px;opacity:.7;font-weight:400">· Kalesar Farms & DePal</span></h1><span class="ver">v2.8</span><button class="hdr-icon" onclick="gSearchOpen()" title="Search" aria-label="Search">🔍</button><button class="hdr-icon" onclick="gCamOpen()" title="Camera" aria-label="Camera">📷</button><span class="sync" id="syncSt">Local</span><button class="btn sm sec" id="outBtn" style="display:none" onclick="logout()">Logout</button></header>
+<header><img src="icon-192.png" alt="" class="logo" onerror="this.style.display='none'"><div style="flex:1;min-width:0"><h1 style="margin:0">Keshavv Products <span style="font-size:12px;opacity:.7;font-weight:400">· Kalesar Farms & DePal</span></h1><div id="hdrVerLine" style="font-size:11px;color:rgba(255,255,255,.55);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">App v2.8 · Created 6 Dec 2026 · Updated 6 Dec 2026, 03:30 PM</div></div><span class="ver">v2.8</span><button class="hdr-icon" onclick="gSearchOpen()" title="Search" aria-label="Search">🔍</button><button class="hdr-icon" onclick="gCamOpen()" title="Camera" aria-label="Camera">📷</button><span class="sync" id="syncSt">Local</span><button class="btn sm sec" id="outBtn" style="display:none" onclick="logout()">Logout</button></header>
 <div id="login" class="card" style="max-width:420px;margin:70px auto;text-align:center;padding:36px 28px;border-radius:20px;box-shadow:0 8px 40px rgba(26,86,219,.13)">
   <div style="width:72px;height:72px;background:linear-gradient(135deg,#1e3a8a,#2563eb);border-radius:18px;margin:0 auto 20px;display:flex;align-items:center;justify-content:center">
     <span style="font-size:36px">🫙</span>
@@ -427,7 +428,9 @@ const DEFAULT_USERS = {"deepanshumaingi@gmail.com":{name:"Deepanshu",role:"manag
 const BUILD_INFO = {
   ver: "2.8",
   builtAt: "6 Dec 2026, 03:30 PM IST",   // जब Claude ने file बनाई
-  builtLabel: "बनाया"
+  builtLabel: "बनाया",
+  createdDate: "6 Dec 2026",             // पहली बार बनाई
+  updatedAt: "6 Dec 2026, 03:30 PM IST"  // आखिरी update
 };
 </script>
 
@@ -1756,6 +1759,8 @@ async function initFirebase(){if(!FIREBASE_CONFIG.apiKey){render();return}
 function login(){const pr=new firebase.auth.GoogleAuthProvider();pr.setCustomParameters({prompt:'select_account'});firebase.auth().signInWithPopup(pr).catch(e=>{if(/popup|operation-not-supported|cancelled/.test(e.code||'')){firebase.auth().signInWithRedirect(pr)}else document.getElementById('loginMsg').textContent=e.message})}
 function logout(){firebase.auth().signOut()}
 initFirebase();
+/* Set header version line from BUILD_INFO */
+(function(){const el=document.getElementById('hdrVerLine');if(el)el.textContent='App v'+BUILD_INFO.ver+' · Created '+BUILD_INFO.createdDate+' · Updated '+BUILD_INFO.updatedAt})()
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 
 /* ---- PWA Install Banner ---- */
