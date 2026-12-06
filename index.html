@@ -159,9 +159,9 @@ td.bb{white-space:nowrap}
 .hero2:after{width:200px;height:200px;right:200px;bottom:-120px;background:rgba(147,197,253,.08)}
 .h2top{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;position:relative;z-index:1}
 .hero2 .hg{opacity:.85;font-size:13px;text-transform:uppercase;letter-spacing:.8px;font-weight:600}.hero2 .ht{font-size:28px;font-weight:800;letter-spacing:.2px;text-shadow:0 2px 8px rgba(0,0,0,.2)}.hero2 .hd2{opacity:.75;font-size:13px;margin-top:3px}
-.qa2{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-start;max-width:640px;justify-content:flex-end}
-.qa2 button{border:0;background:rgba(255,255,255,.96);color:#9a3412;border-radius:14px;padding:10px 14px;font-weight:700;font-size:14px;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.14);transition:transform .12s}
-.qa2 button:hover{transform:translateY(-2px)}.qa2 button.amzb{background:#232f3e;color:#ff9900}
+.qa2{display:flex;gap:7px;flex-wrap:wrap;align-items:flex-start;max-width:600px;justify-content:flex-end}
+.qa2 button{border:0;background:rgba(255,255,255,.95);color:#1e3a8a;border-radius:10px;padding:8px 13px;font-weight:700;font-size:13px;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.12);transition:all .12s;white-space:nowrap}
+.qa2 button:hover{transform:translateY(-2px);box-shadow:0 5px 14px rgba(0,0,0,.18)}.qa2 button.amzb{background:#232f3e;color:#ff9900}
 .today{position:relative;z-index:1;display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:16px}
 .today>div{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.28);border-radius:14px;padding:10px 12px;backdrop-filter:blur(6px);cursor:pointer}
 .today span{display:block;font-size:12px;opacity:.92}.today b{display:block;font-size:20px;margin-top:3px}.today i{font-size:11px;opacity:.85;font-style:normal}
@@ -201,9 +201,9 @@ td.bb{white-space:nowrap}
 .hero2{background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 45%,#1d4ed8 100%);color:#fff;box-shadow:0 8px 32px rgba(15,23,42,.4);border:none}
 .hero2:before{background:rgba(99,179,237,.12)}.hero2:after{background:rgba(147,197,253,.08)}
 .hero2 .hg{color:rgba(186,230,253,.85);opacity:1}.hero2 .ht{color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.2)}.hero2 .hd2{color:rgba(186,230,253,.8);opacity:1}
-.qa2 button{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25);box-shadow:0 2px 8px rgba(0,0,0,.15);font-weight:600;backdrop-filter:blur(8px)}
-.qa2 button:hover{background:rgba(255,255,255,.22);border-color:rgba(255,255,255,.4)}
-.qa2 button.amzb{background:rgba(255,153,0,.85);color:#111;border-color:#ff9900}
+.qa2 button{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.3);box-shadow:0 2px 8px rgba(0,0,0,.12);font-weight:600;backdrop-filter:blur(8px)}
+.qa2 button:hover{background:rgba(255,255,255,.24);border-color:rgba(255,255,255,.5)}
+.qa2 button.amzb{background:rgba(255,153,0,.88);color:#111;border-color:#ff9900}
 .today>div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(8px)}
 .today span{color:rgba(186,230,253,.85);opacity:1}.today b{color:#fff;font-weight:700}.today i{color:rgba(186,230,253,.7);opacity:1}
 .kp .kl,.kp .kv,.kp .ks{position:relative;z-index:1}
@@ -1200,7 +1200,8 @@ function preset(k){const t=today(),y=+t.slice(0,4),m=+t.slice(5,7);const p=n=>St
  if(k==='lm'){const ly=m===1?y-1:y,lm=m===1?12:m-1;const last=new Date(ly,lm,0).getDate();return [`${ly}-${p(lm)}-01`,`${ly}-${p(lm)}-${p(last)}`]}
  if(k==='lfy'){const fs=+fyOf(t).slice(0,4)-1;return [`${fs}-04-01`,`${fs+1}-03-31`]}
  return [t.slice(0,8)+'01',t]}
-let rpFrom='',rpTo='';
+let rpFrom='',rpTo='',rpTab='summary';
+function rpSetRange(k){if(k==='tm'){rpFrom=today().slice(0,8)+'01';rpTo=today()}else if(k==='lm'){[rpFrom,rpTo]=preset('lm')}else if(k==='tfy'){rpFrom=fyOf(today()).slice(0,4)+'-04-01';rpTo=today()}else if(k==='lfy'){[rpFrom,rpTo]=preset('lfy')}else if(k==='yr'){[rpFrom,rpTo]=preset('yr')};render()}
 V.reports=()=>{const t=today();if(!rpFrom){rpFrom=t.slice(0,8)+'01'}if(!rpTo)rpTo=t;
  const S=D.sales.filter(s=>s.date>=rpFrom&&s.date<=rpTo),R=D.receipts.filter(r=>r.date>=rpFrom&&r.date<=rpTo),E=(D.expenses||[]).filter(e=>e.date>=rpFrom&&e.date<=rpTo);
  const slab={};let noItem=0;const prod={};
@@ -1208,13 +1209,124 @@ V.reports=()=>{const t=today();if(!rpFrom){rpFrom=t.slice(0,8)+'01'}if(!rpTo)rpT
  const byParty={};S.forEach(s=>{byParty[s.partyId]=(byParty[s.partyId]||0)+s.total});
  const eh={};E.forEach(e=>eh[e.head]=(eh[e.head]||0)+e.amount);
  const f2=n=>n.toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
- return `<div class="card"><h2>Reports</h2><div class="row"><div><label>From</label><input type="date" value="${rpFrom}" onchange="if(!dOk(this.value))return;rpFrom=this.value;dRender(this)"></div><div><label>To</label><input type="date" value="${rpTo}" onchange="if(!dOk(this.value))return;rpTo=this.value;dRender(this)"></div></div>
- <div class="acts"><button class="btn sm sec" onclick="rpFrom=today().slice(0,8)+'01';rpTo=today();render()">This month</button><button class="btn sm sec" onclick="rpFrom=fyOf(today()).slice(0,4)+'-04-01';rpTo=today();render()">This FY</button><button class="btn sm sec" onclick="[rpFrom,rpTo]=preset('yr');render()">This year</button><button class="btn sm sec" onclick="[rpFrom,rpTo]=preset('lm');render()">Last month</button><button class="btn sm sec" onclick="[rpFrom,rpTo]=preset('lfy');render()">Last FY</button><button class="btn sm sec" onclick="csvSales()">Download sales CSV</button></div></div>
- <div class="grid" style="margin-bottom:14px"><div class="stat"><div class="k">Sales</div><div class="v">${fmt0(S.reduce((a,s)=>a+s.total,0))}</div></div><div class="stat"><div class="k">Payments received</div><div class="v cr">${fmt0(R.filter(r=>r.type==='Payment').reduce((a,r)=>a+r.amount,0))}</div></div><div class="stat"><div class="k">Returns</div><div class="v">${fmt0(R.filter(r=>r.type!=='Payment').reduce((a,r)=>a+r.amount,0))}</div></div><div class="stat"><div class="k">Expenses</div><div class="v">${fmt0(E.reduce((a,e)=>a+e.amount,0))}</div></div></div>
- <div class="card"><h2>GST summary (for GSTR-1 / 3B)</h2><div class="tw"><table><tr><th>Rate</th><th class="n">Taxable</th><th class="n">CGST</th><th class="n">SGST</th><th class="n">IGST</th><th class="n">Invoice value</th></tr>${Object.entries(slab).map(([k,v])=>`<tr><td>${k}%</td><td class="n">${f2(v.t)}</td><td class="n">${f2(v.c)}</td><td class="n">${f2(v.s)}</td><td class="n">${f2(v.i)}</td><td class="n">${f2(v.a)}</td></tr>`).join('')}</table></div>${noItem?`<p class="muted">${fmt(noItem)} of bills in this period were imported from ledger without item details, so not split by tax rate.</p>`:''}</div>
- <div class="card"><h2>Product-wise sale</h2><table><tr><th>Product</th><th class="n">Qty</th><th class="n">Amount</th></tr>${Object.entries(prod).sort((a,b)=>b[1].a-a[1].a).map(([k,v])=>`<tr><td>${esc(k)}</td><td class="n">${v.q}</td><td class="n">${fmt(v.a)}</td></tr>`).join('')||'<tr><td colspan=3 class="muted">No item-wise bills</td></tr>'}</table></div>
- <div class="card"><h2>Party-wise sale</h2><table><tr><th>Party</th><th class="n">Amount</th></tr>${Object.entries(byParty).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<tr><td>${esc(party(k).name)}</td><td class="n">${fmt(v)}</td></tr>`).join('')}</table></div>
- <div class="card"><h2>Expenses by head</h2><table><tr><th>Head</th><th class="n">Amount</th></tr>${Object.entries(eh).map(([k,v])=>`<tr><td>${esc(k)}</td><td class="n">${fmt(v)}</td></tr>`).join('')||'<tr><td colspan=2 class="muted">None</td></tr>'}</table></div>`};
+ const totalSales=S.reduce((a,s)=>a+s.total,0);
+ const totalRcpt=R.filter(r=>r.type==='Payment').reduce((a,r)=>a+r.amount,0);
+ const totalRet=R.filter(r=>r.type!=='Payment').reduce((a,r)=>a+r.amount,0);
+ const totalExp=E.reduce((a,e)=>a+e.amount,0);
+ const profit=totalSales-totalRet-totalExp;
+ const rptabs=[['summary','📊 Summary'],['sales','🧾 Sales'],['purchase','📦 Purchase'],['party','👥 Party-wise'],['gst','🏛️ GST'],['expense','💸 Expenses'],['product','🫙 Product']];
+ const hdr=`<div class="card" style="padding:14px 16px">
+  <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:12px">
+   <h2 style="margin:0;font-size:16px">📊 Reports</h2>
+   <div style="display:flex;gap:6px;flex-wrap:wrap">
+    <button class="btn sm sec" onclick="rpSetRange('tm')">This month</button>
+    <button class="btn sm sec" onclick="rpSetRange('lm')">Last month</button>
+    <button class="btn sm sec" onclick="rpSetRange('tfy')">This FY</button>
+    <button class="btn sm sec" onclick="rpSetRange('lfy')">Last FY</button>
+    <button class="btn sm sec" onclick="csvSales()">⬇ CSV</button>
+   </div>
+  </div>
+  <div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap">
+   <div style="flex:1;min-width:130px"><label>From</label><input type="date" value="${rpFrom}" onchange="if(!dOk(this.value))return;rpFrom=this.value;dRender(this)"></div>
+   <div style="flex:1;min-width:130px"><label>To</label><input type="date" value="${rpTo}" onchange="if(!dOk(this.value))return;rpTo=this.value;dRender(this)"></div>
+  </div>
+  <div style="display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px">
+   ${rptabs.map(([k,l])=>`<button onclick="rpTab='${k}';render()" style="border:0;padding:7px 13px;border-radius:20px;font-size:13px;white-space:nowrap;cursor:pointer;font-weight:500;transition:all .15s;${rpTab===k?'background:#1d4ed8;color:#fff;box-shadow:0 2px 8px rgba(29,78,216,.3)':'background:#f1f5f9;color:#475569'}">${l}</button>`).join('')}
+  </div>
+ </div>`;
+ /* KPI strip */
+ const kpi=`<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:14px">
+  <div class="stat" style="border-left:3px solid #1d4ed8"><div class="k">Total Sales</div><div class="v" style="color:#1d4ed8">${fmt0(totalSales)}</div><div class="muted" style="font-size:11px">${S.length} bills</div></div>
+  <div class="stat" style="border-left:3px solid #16a34a"><div class="k">Payments received</div><div class="v cr">${fmt0(totalRcpt)}</div></div>
+  <div class="stat" style="border-left:3px solid #dc2626"><div class="k">Returns</div><div class="v dr">${fmt0(totalRet)}</div></div>
+  <div class="stat" style="border-left:3px solid #d97706"><div class="k">Expenses</div><div class="v" style="color:#d97706">${fmt0(totalExp)}</div></div>
+  <div class="stat" style="border-left:3px solid ${profit>=0?'#16a34a':'#dc2626'}"><div class="k">Net Profit</div><div class="v" style="color:${profit>=0?'#16a34a':'#dc2626'}">${fmt0(Math.abs(profit))}<span style="font-size:12px;font-weight:500"> ${profit>=0?'Profit':'Loss'}</span></div></div>
+  <div class="stat" style="border-left:3px solid #7c3aed"><div class="k">Outstanding</div><div class="v" style="color:#7c3aed">${fmt0(totalSales-totalRcpt-totalRet)}</div></div>
+ </div>`;
+ let body='';
+ if(rpTab==='summary'){body=kpi+`
+  <div class="card"><h2>💹 P&L Summary</h2>
+   <table><tr><th>Item</th><th class="n">Amount</th></tr>
+    <tr><td>Sales (gross)</td><td class="n cr"><b>${fmt(totalSales)}</b></td></tr>
+    <tr><td>Less: Returns / Credit notes</td><td class="n dr">(${fmt(totalRet)})</td></tr>
+    <tr><td style="font-weight:600">Net Sales</td><td class="n" style="font-weight:600">${fmt(totalSales-totalRet)}</td></tr>
+    <tr><td colspan=2 style="padding:4px 0;border:0"><hr style="border:0;border-top:1px solid #e2e8f0"></td></tr>
+    ${Object.entries(eh).map(([k,v])=>`<tr><td class="muted">Less: ${esc(k)}</td><td class="n dr">(${fmt(v)})</td></tr>`).join('')}
+    <tr><td style="font-weight:700;color:${profit>=0?'#16a34a':'#dc2626'}">Net ${profit>=0?'Profit':'Loss'}</td><td class="n" style="font-weight:700;color:${profit>=0?'#16a34a':'#dc2626'}">${fmt(Math.abs(profit))}</td></tr>
+   </table>
+  </div>
+  <div class="card"><h2>📅 Month-wise trend</h2>
+   <table><tr><th>Month</th><th class="n">Bills</th><th class="n">Sales</th><th class="n">Received</th><th class="n">Expenses</th></tr>
+    ${(()=>{const mo={};D.sales.forEach(s=>{const m=s.date.slice(0,7);mo[m]=mo[m]||{s:0,r:0,e:0,c:0};mo[m].s+=s.total;mo[m].c++});D.receipts.forEach(r=>{if(r.type==='Payment'){const m=r.date.slice(0,7);mo[m]=mo[m]||{s:0,r:0,e:0,c:0};mo[m].r+=r.amount}});(D.expenses||[]).forEach(e=>{const m=e.date.slice(0,7);mo[m]=mo[m]||{s:0,r:0,e:0,c:0};mo[m].e+=e.amount});return Object.entries(mo).sort((a,b)=>a[0].localeCompare(b[0])).map(([m,v])=>`<tr><td>${m}</td><td class="n">${v.c}</td><td class="n cr">${fmt(v.s)}</td><td class="n">${fmt(v.r)}</td><td class="n dr">${fmt(v.e)}</td></tr>`).join('')||'<tr><td colspan=5 class="muted">No data</td></tr>'})()}
+   </table>
+  </div>`}
+ if(rpTab==='sales'){body=kpi+`
+  <div class="card"><h2>🧾 Sales Register</h2>
+   <div class="tw"><table><tr><th>Date</th><th>Invoice</th><th>Party</th><th class="n">Amount</th><th class="n">Received</th><th class="n">Balance</th></tr>
+    ${S.sort((a,b)=>a.date.localeCompare(b.date)).map(s=>{const rcvd=R.filter(r=>r.partyId===s.partyId&&r.type==='Payment').reduce((a,r)=>a+r.amount,0);return`<tr><td>${dmy(s.date)}</td><td><span class="link" onclick="viewBill('${s.id}')">${esc(s.no)}</span></td><td>${esc(party(s.partyId).name)}</td><td class="n cr"><b>${fmt(s.total)}</b></td><td class="n">${fmt(rcvd)}</td><td class="n ${s.total>rcvd?'dr':'cr'}">${fmt(Math.abs(s.total-rcvd))}</td></tr>`}).join('')||'<tr><td colspan=6 class="muted">No sales in this period</td></tr>'}
+    <tr><th colspan=3>Total</th><th class="n">${fmt(totalSales)}</th><th class="n">${fmt(totalRcpt)}</th><th class="n dr">${fmt(totalSales-totalRcpt)}</th></tr>
+   </table></div>
+  </div>`}
+ if(rpTab==='purchase'){const rawMat=(D.expenses||[]).filter(e=>e.date>=rpFrom&&e.date<=rpTo&&e.head==='Raw material');const bottles=(D.expenses||[]).filter(e=>e.date>=rpFrom&&e.date<=rpTo&&e.head==='Bottles');body=`
+  <div class="card"><h2>📦 Purchase / Raw Material Register</h2>
+   <div class="tw"><table><tr><th>Date</th><th>Head</th><th>Details</th><th class="n">Amount</th><th>Mode</th></tr>
+    ${E.sort((a,b)=>a.date.localeCompare(b.date)).map(e=>`<tr><td>${dmy(e.date)}</td><td><span class="pill">${esc(e.head)}</span></td><td class="muted">${esc(e.note||'')}</td><td class="n dr">${fmt(e.amount)}</td><td class="muted">${esc(e.mode||'')}</td></tr>`).join('')||'<tr><td colspan=5 class="muted">No purchases in this period</td></tr>'}
+    <tr><th colspan=3>Total</th><th class="n">${fmt(totalExp)}</th><th></th></tr>
+   </table></div>
+  </div>
+  <div class="card"><h2>Seed / Raw material (${rawMat.length} entries)</h2>
+   <table><tr><th>Date</th><th>Note</th><th class="n">Amount</th></tr>
+    ${rawMat.map(e=>`<tr><td>${dmy(e.date)}</td><td>${esc(e.note||'')}</td><td class="n">${fmt(e.amount)}</td></tr>`).join('')||'<tr><td colspan=3 class="muted">None</td></tr>'}
+    <tr><th colspan=2>Total seeds</th><th class="n">${fmt(rawMat.reduce((a,e)=>a+e.amount,0))}</th></tr>
+   </table>
+  </div>
+  <div class="card"><h2>Bottles / Packing (${bottles.length} entries)</h2>
+   <table><tr><th>Date</th><th>Note</th><th class="n">Amount</th></tr>
+    ${bottles.map(e=>`<tr><td>${dmy(e.date)}</td><td>${esc(e.note||'')}</td><td class="n">${fmt(e.amount)}</td></tr>`).join('')||'<tr><td colspan=3 class="muted">None</td></tr>'}
+    <tr><th colspan=2>Total bottles</th><th class="n">${fmt(bottles.reduce((a,e)=>a+e.amount,0))}</th></tr>
+   </table>
+  </div>`}
+ if(rpTab==='party'){body=`
+  <div class="card"><h2>👥 Party-wise Sale Report</h2>
+   <div class="tw"><table><tr><th>Party</th><th class="n">Bills</th><th class="n">Sales</th><th class="n">Received</th><th class="n">Outstanding</th></tr>
+    ${D.parties.map(p=>{const ps=S.filter(s=>s.partyId===p.id);const pr=R.filter(r=>r.partyId===p.id&&r.type==='Payment');const sa=ps.reduce((a,s)=>a+s.total,0);const ra=pr.reduce((a,r)=>a+r.amount,0);if(!sa&&!ra)return'';return`<tr><td><span class="link" onclick="go('parties','${p.id}')">${esc(p.name)}</span><div class="muted" style="font-size:11px">${esc(p.city||'')}</div></td><td class="n">${ps.length}</td><td class="n cr">${fmt(sa)}</td><td class="n">${fmt(ra)}</td><td class="n ${sa>ra?'dr':'cr'}">${fmt(Math.abs(sa-ra))}</td></tr>`}).join('')||'<tr><td colspan=5 class="muted">No sales in this period</td></tr>'}
+    <tr><th colspan=2>Total</th><th class="n">${fmt(totalSales)}</th><th class="n">${fmt(totalRcpt)}</th><th class="n dr">${fmt(totalSales-totalRcpt)}</th></tr>
+   </table></div>
+  </div>
+  <div class="card"><h2>Outstanding (all time)</h2>
+   <div class="tw"><table><tr><th>Party</th><th class="n">Total billed</th><th class="n">Total received</th><th class="n">Balance due</th></tr>
+    ${D.parties.map(p=>{const allS=D.sales.filter(s=>s.partyId===p.id).reduce((a,s)=>a+s.total,0);const allR=D.receipts.filter(r=>r.partyId===p.id&&r.type==='Payment').reduce((a,r)=>a+r.amount,0);const bal=allS-allR+(+p.opening||0);if(Math.abs(bal)<1)return'';return`<tr><td><span class="link" onclick="go('parties','${p.id}')">${esc(p.name)}</span></td><td class="n">${fmt(allS)}</td><td class="n">${fmt(allR)}</td><td class="n dr"><b>${fmt(bal)}</b></td></tr>`}).join('')||'<tr><td colspan=4 class="muted">All clear</td></tr>'}
+   </table></div>
+  </div>`}
+ if(rpTab==='gst'){body=`
+  <div class="card"><h2>🏛️ GST Summary (GSTR-1 / 3B)</h2>
+   <div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:12px;margin-bottom:12px;font-size:13px;color:#1e40af">
+    📋 यह summary आपके accountant को GSTR-1 और 3B भरने के लिए दें।
+   </div>
+   <div class="tw"><table><tr><th>GST Rate</th><th class="n">Taxable</th><th class="n">CGST</th><th class="n">SGST</th><th class="n">IGST</th><th class="n">Invoice value</th></tr>
+    ${Object.entries(slab).map(([k,v])=>`<tr><td><span class="pill">${k}%</span></td><td class="n">${f2(v.t)}</td><td class="n">${f2(v.c)}</td><td class="n">${f2(v.s)}</td><td class="n">${f2(v.i)}</td><td class="n"><b>${f2(v.a)}</b></td></tr>`).join('')||'<tr><td colspan=6 class="muted">No item-wise bills in this period</td></tr>'}
+    <tr><th>Total</th><th class="n">${f2(Object.values(slab).reduce((a,v)=>a+v.t,0))}</th><th class="n">${f2(Object.values(slab).reduce((a,v)=>a+v.c,0))}</th><th class="n">${f2(Object.values(slab).reduce((a,v)=>a+v.s,0))}</th><th class="n">${f2(Object.values(slab).reduce((a,v)=>a+v.i,0))}</th><th class="n">${f2(Object.values(slab).reduce((a,v)=>a+v.a,0))}</th></tr>
+   </table></div>
+   ${noItem?`<p class="muted">⚠️ ${fmt(noItem)} के bills में item details नहीं हैं, GST breakup नहीं मिला।</p>`:''}
+  </div>`}
+ if(rpTab==='expense'){body=`
+  <div class="card"><h2>💸 Expense Report</h2>
+   <div class="grid" style="margin-bottom:12px">
+    ${Object.entries(eh).map(([k,v])=>`<div class="stat" style="border-left:3px solid #d97706"><div class="k">${esc(k)}</div><div class="v" style="font-size:17px;color:#d97706">${fmt(v)}</div></div>`).join('')||'<div class="muted">No expenses</div>'}
+   </div>
+   <div class="tw"><table><tr><th>Date</th><th>Head</th><th>Note</th><th class="n">Amount</th><th>Mode</th></tr>
+    ${E.sort((a,b)=>a.date.localeCompare(b.date)).map(e=>`<tr><td>${dmy(e.date)}</td><td><span class="pill">${esc(e.head)}</span></td><td class="muted">${esc(e.note||'')}</td><td class="n dr">${fmt(e.amount)}</td><td class="muted">${esc(e.mode||'')}</td></tr>`).join('')||'<tr><td colspan=5 class="muted">No expenses</td></tr>'}
+    <tr><th colspan=3>Total</th><th class="n">${fmt(totalExp)}</th><th></th></tr>
+   </table></div>
+  </div>`}
+ if(rpTab==='product'){body=`
+  <div class="card"><h2>🫙 Product-wise Sale</h2>
+   <div class="tw"><table><tr><th>Product</th><th class="n">Qty sold</th><th class="n">Amount</th><th class="n">% of sales</th></tr>
+    ${Object.entries(prod).sort((a,b)=>b[1].a-a[1].a).map(([k,v])=>`<tr><td>${esc(k)}</td><td class="n">${v.q}</td><td class="n cr">${fmt(v.a)}</td><td class="n"><div style="display:flex;align-items:center;gap:6px;justify-content:flex-end"><div style="width:60px;background:#e2e8f0;border-radius:4px;height:6px"><div style="width:${Math.round(v.a/totalSales*100)}%;background:#1d4ed8;border-radius:4px;height:6px"></div></div>${Math.round(v.a/totalSales*100)}%</div></td></tr>`).join('')||'<tr><td colspan=4 class="muted">No item-wise bills</td></tr>'}
+    <tr><th colspan=2>Total</th><th class="n">${fmt(totalSales)}</th><th class="n">100%</th></tr>
+   </table></div>
+  </div>`}
+ return hdr+body};
 function dl(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click()}
 function csvSales(){const rows=[['Date','Invoice No','Party','GSTIN','State','Product','HSN','Qty','Rate','GST%','Taxable','CGST','SGST','IGST','Amount']];
  D.sales.filter(s=>s.date>=rpFrom&&s.date<=rpTo).sort((a,b)=>a.date.localeCompare(b.date)).forEach(s=>{const p=party(s.partyId);const ig=saleIG(s),stn=stName(partySC(p));if(!s.items.length)rows.push([dmy(s.date),s.no,p.name,p.gstin,stn,'(no item detail)','','','','','','','','',s.total]);s.items.forEach(it=>{const c=lineCalc(it,ig);rows.push([dmy(s.date),s.no,p.name,p.gstin,stn,it.name,it.hsn,it.qty,it.rate,it.gst,c.taxable,c.cgst,c.sgst,c.igst,c.amt])})});
