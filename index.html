@@ -77,6 +77,61 @@ input:focus,select:focus,textarea:focus{border-color:#1a56db;box-shadow:0 0 0 3p
 .inv .hd{text-align:center}.inv .hd h2{margin:2px 0;font-size:20px}
 .inv .two{display:flex;border:1px solid #444;border-top:0}.inv .two>div{flex:1;padding:6px}.inv .two>div+div{border-left:1px solid #444}
 .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#1e293b;color:#fff;padding:10px 20px;border-radius:24px;font-size:14px;z-index:99;display:none;white-space:nowrap;box-shadow:0 4px 20px rgba(0,0,0,.35);letter-spacing:.1px}
+#pwaBanner{position:fixed;bottom:0;left:0;right:0;z-index:200;background:linear-gradient(135deg,#1e3a8a,#1a56db);color:#fff;padding:14px 16px 20px;box-shadow:0 -4px 24px rgba(26,86,219,.4);display:none;animation:slideUp .3s ease}
+#pwaBanner.show{display:block}
+@keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+#pwaBanner .pb-title{font-size:15px;font-weight:700;margin-bottom:4px;display:flex;align-items:center;gap:8px}
+#pwaBanner .pb-sub{font-size:13px;opacity:.85;margin-bottom:12px;line-height:1.5}
+#pwaBanner .pb-steps{font-size:12px;opacity:.8;margin-bottom:12px;line-height:1.8;background:rgba(255,255,255,.12);border-radius:10px;padding:8px 12px}
+#pwaBanner .pb-btns{display:flex;gap:8px;flex-wrap:wrap}
+#pwaBanner .pb-btn{background:#fff;color:#1e3a8a;border:0;border-radius:10px;padding:9px 18px;font-size:14px;font-weight:700;cursor:pointer;flex:1;min-height:40px}
+#pwaBanner .pb-skip{background:rgba(255,255,255,.18);color:#fff;border:0;border-radius:10px;padding:9px 14px;font-size:13px;cursor:pointer;min-height:40px}
+#pwaModal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:300;align-items:flex-end;justify-content:center}
+#pwaModal.show{display:flex}
+#pwaModal .pm{background:#fff;border-radius:20px 20px 0 0;padding:24px 20px 36px;width:100%;max-width:500px;max-height:85vh;overflow-y:auto}
+#pwaModal h3{margin:0 0 6px;font-size:18px;color:#0f172a}
+#pwaModal .pm-sub{color:#64748b;font-size:13px;margin-bottom:18px}
+#pwaModal .pm-step{display:flex;gap:12px;align-items:flex-start;margin-bottom:14px}
+#pwaModal .pm-num{background:linear-gradient(135deg,#1e3a8a,#2563eb);color:#fff;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex-shrink:0}
+#pwaModal .pm-txt{font-size:14px;color:#1e293b;line-height:1.5;padding-top:4px}
+#pwaModal .pm-txt b{color:#1d4ed8}
+#pwaModal .pm-close{width:100%;margin-top:8px;background:#f1f5f9;border:0;border-radius:12px;padding:12px;font-size:15px;font-weight:600;color:#475569;cursor:pointer;min-height:44px}
+
+/* Global Search + Camera header buttons */
+.hdr-icon{border:0;background:rgba(255,255,255,.18);color:#fff;width:36px;height:36px;border-radius:10px;font-size:17px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background .15s;-webkit-tap-highlight-color:transparent}
+.hdr-icon:hover,.hdr-icon:active{background:rgba(255,255,255,.32)}
+/* Global Search Overlay */
+#gSearch{display:none;position:fixed;inset:0;z-index:500;background:rgba(10,20,60,.65);backdrop-filter:blur(6px);flex-direction:column;align-items:stretch;padding-top:calc(env(safe-area-inset-top) + 10px)}
+#gSearch.show{display:flex}
+#gsWrap{background:#fff;border-radius:0 0 20px 20px;box-shadow:0 8px 40px rgba(10,20,60,.3);overflow:hidden;flex-shrink:0}
+#gsBar{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid #e2e8f0}
+#gsInput{flex:1;border:0;font-size:17px;outline:none;background:transparent;color:#0f172a;min-width:0}
+#gsInput::placeholder{color:#94a3b8}
+#gsClose{border:0;background:none;font-size:15px;color:#64748b;cursor:pointer;padding:4px 8px;border-radius:8px;white-space:nowrap;font-weight:600;min-height:36px}
+#gsResults{max-height:60vh;overflow-y:auto;padding:8px 0}
+.gs-sec{padding:6px 14px 2px;font-size:11px;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:.6px}
+.gs-row{display:flex;align-items:center;gap:10px;padding:11px 14px;cursor:pointer;border-radius:0;transition:background .1s;border-bottom:1px solid #f8fafc}
+.gs-row:hover,.gs-row:active{background:#eff6ff}
+.gs-icon{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
+.gs-info{flex:1;min-width:0}
+.gs-title{font-size:14px;font-weight:600;color:#0f172a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gs-sub{font-size:12px;color:#64748b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gs-amt{font-size:14px;font-weight:700;color:#1d4ed8;white-space:nowrap}
+#gsEmpty{text-align:center;padding:36px 20px;color:#94a3b8;font-size:15px}
+/* Global Camera Modal */
+#gCam{display:none;position:fixed;inset:0;z-index:500;background:rgba(10,20,60,.65);backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:20px}
+#gCam.show{display:flex}
+#gCamBox{background:#fff;border-radius:20px;padding:22px 20px;width:100%;max-width:360px;box-shadow:0 8px 40px rgba(10,20,60,.3)}
+#gCamBox h3{margin:0 0 6px;font-size:17px;color:#0f172a}
+#gCamBox p{margin:0 0 16px;color:#64748b;font-size:14px}
+.gcam-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.gcam-opt{border:1.5px solid #e2e8f0;background:#f8faff;border-radius:14px;padding:14px 10px;text-align:center;cursor:pointer;transition:all .15s;min-height:72px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.gcam-opt:hover,.gcam-opt:active{border-color:#1d4ed8;background:#eff6ff}
+.gcam-opt span{font-size:26px}
+.gcam-opt b{font-size:13px;color:#1e293b;font-weight:600}
+.gcam-opt small{font-size:11px;color:#94a3b8}
+#gcamStatus{text-align:center;padding:14px 0 2px;color:#64748b;font-size:14px;display:none}
+.gcam-cancel{width:100%;border:0;background:#f1f5f9;border-radius:12px;padding:11px;font-size:15px;font-weight:600;color:#475569;cursor:pointer;min-height:44px;margin-top:4px}
 
 header{padding:10px 16px;padding-top:calc(10px + env(safe-area-inset-top));background:linear-gradient(135deg,#1e3a8a 0%,#1a56db 50%,#2563eb 100%)}
 header .logo{width:30px;height:30px;border-radius:8px}
@@ -94,6 +149,7 @@ header .logo{width:30px;height:30px;border-radius:8px}
  #more .mg button{border:1px solid var(--line);background:#f8faff;border-radius:14px;padding:14px 6px;font-size:13px;display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--ink);min-height:72px;width:100%}
  #more .mg button span{font-size:24px}
  .toast{bottom:calc(90px + env(safe-area-inset-bottom))}
+ #pwaBanner{padding-bottom:calc(20px + env(safe-area-inset-bottom))}
 }
 .hero{background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 55%,#2563eb 100%);color:#fff;border-radius:18px;padding:18px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;box-shadow:0 8px 24px rgba(15,23,42,.3)}
 .hero .hg{opacity:.85;font-size:14px}.hero .ht{font-size:24px;font-weight:800;letter-spacing:.2px}.hero .hd2{opacity:.8;font-size:13px;margin-top:2px}
@@ -270,7 +326,7 @@ td.bb{white-space:nowrap}
 </style>
 </head>
 <body>
-<header><img src="icon-192.png" alt="" class="logo" onerror="this.style.display='none'"><h1>Keshavv Products <span style="font-size:12px;opacity:.7;font-weight:400">· Kalesar Farms & DePal</span></h1><span class="ver">v2.3</span><span class="sync" id="syncSt">Local</span><button class="btn sm sec" id="outBtn" style="display:none" onclick="logout()">Logout</button></header>
+<header><img src="icon-192.png" alt="" class="logo" onerror="this.style.display='none'"><h1>Keshavv Products <span style="font-size:12px;opacity:.7;font-weight:400">· Kalesar Farms & DePal</span></h1><span class="ver">v2.6</span><button class="hdr-icon" onclick="gSearchOpen()" title="Search" aria-label="Search">🔍</button><button class="hdr-icon" onclick="gCamOpen()" title="Camera" aria-label="Camera">📷</button><span class="sync" id="syncSt">Local</span><button class="btn sm sec" id="outBtn" style="display:none" onclick="logout()">Logout</button></header>
 <div id="login" class="card" style="max-width:420px;margin:70px auto;text-align:center;padding:36px 28px;border-radius:20px;box-shadow:0 8px 40px rgba(26,86,219,.13)">
   <div style="width:72px;height:72px;background:linear-gradient(135deg,#1e3a8a,#2563eb);border-radius:18px;margin:0 auto 20px;display:flex;align-items:center;justify-content:center">
     <span style="font-size:36px">🫙</span>
@@ -287,13 +343,34 @@ td.bb{white-space:nowrap}
 <nav id="nav"></nav>
 <main id="main"></main>
 <footer style="text-align:center;padding:18px 16px 28px;font-size:12px;color:#94a3b8;border-top:1px solid #e2e8f0;margin-top:8px">
-  Keshavv Products — Oil Business Manager &nbsp;·&nbsp; <b style="color:#1d4ed8">v2.3</b> &nbsp;·&nbsp; Dec 2026
+  Keshavv Products — Oil Business Manager &nbsp;·&nbsp; <b style="color:#1d4ed8">v2.6</b> &nbsp;·&nbsp; Dec 2026
 </footer>
 <div id="more" onclick="if(event.target===this)toggleMore(false)"></div>
 <nav id="bnav"></nav>
 </div>
 <div id="print"></div>
 <div class="toast" id="toast"></div>
+
+<!-- PWA Install Banner -->
+<div id="pwaBanner">
+  <div class="pb-title">📲 Home Screen पर Add करें</div>
+  <div class="pb-sub">Keshavv Products को app की तरह use करें — बिना browser खोले, full screen में।</div>
+  <div class="pb-btns">
+    <button class="pb-btn" onclick="pwaShowGuide()">कैसे करें? देखें</button>
+    <button class="pb-btn" id="pwaInstallBtn" style="display:none" onclick="pwaInstallNow()">📲 Install करें</button>
+    <button class="pb-skip" onclick="pwaDismiss()">बाद में</button>
+  </div>
+</div>
+
+<!-- PWA Guide Modal -->
+<div id="pwaModal">
+  <div class="pm">
+    <h3>📲 Home Screen पर Add करें</h3>
+    <div class="pm-sub" id="pwaModalSub">अपने फ़ोन पर app जैसा shortcut बनाएँ</div>
+    <div id="pwaSteps"></div>
+    <button class="pm-close" onclick="pwaCloseModal()">✓ समझ गया, बंद करें</button>
+  </div>
+</div>
 
 <!-- ======= FIREBASE (optional) =======
 Paste your Firebase web config below to sync between laptop, iPad and phone.
@@ -309,6 +386,12 @@ const FIREBASE_CONFIG = {
 };
 const MAIN_OWNER = "keshavvashwani@gmail.com"; // always has full access + Users console
 const DEFAULT_USERS = {"deepanshumaingi@gmail.com":{name:"Deepanshu",role:"manager"},"pallavikatyal23@gmail.com":{name:"Pallavi",role:"manager"}};
+// Build & version info — updated by Claude each time a new version is generated
+const BUILD_INFO = {
+  ver: "2.6",
+  builtAt: "6 Dec 2026, 11:30 AM IST",   // जब Claude ने file बनाई
+  builtLabel: "बनाया"
+};
 </script>
 
 <script>
@@ -1430,8 +1513,35 @@ V.settings=()=>{const f=D.firm;return `<div class="card"><h2>Firm details (print
  <button class="btn" id="tally_btn" style="display:none" onclick="tallyImport()">✅ Import करें</button></div></div>
  <div class="card"><h2>Backup</h2><p class="muted">Download a backup file now and then. You can restore it on any device.</p>
  <div class="acts"><button class="btn sec" onclick="dl('keshavv-backup-'+today()+'.json',JSON.stringify(D),'application/json')">Download backup</button><label class="btn sec" style="margin:0;color:var(--ink)">Restore backup<input type="file" accept=".json" style="display:none" onchange="restore(this)"></label></div></div>
+ <div class="card"><h2>📲 Home Screen App</h2><p class="muted">Keshavv Products को iPhone / Android Home Screen पर add करें — बिना browser खोले, full screen में चलेगा।</p><div class="acts"><button class="btn sec" onclick="pwaShowGuide()">📋 कैसे Add करें — देखें</button></div></div>
  <div class="card"><h2>☁️ Cloud sync</h2><p class="muted">${fb?'✅ Connected to Firebase — data syncs across laptop, iPad and phone automatically.':'❌ Not connected — data is saved only on this device. Add Firebase config at the top of the file to sync.'}</p></div>
- <div class="card"><h2>ℹ️ App info</h2><p class="muted" style="line-height:1.9"><b>Keshavv Products — Oil Business Manager</b><br>Version 2.3 · December 2026<br>Brands: Kalesar Farms, DePal<br>GSTIN: 06CMFPM1632M1ZY · Yamunanagar, Haryana<br><span style="font-size:12px;color:#94a3b8">Built for Keshavv Products. All data saved locally + Firebase sync.</span></p></div>`};
+ <div class="card"><h2>ℹ️ App info</h2>
+<div style="display:grid;gap:10px">
+<div style="background:#f8faff;border:1px solid #dbeafe;border-radius:10px;padding:12px 14px">
+<div style="font-size:13px;color:#64748b;margin-bottom:4px">📱 App</div>
+<div style="font-weight:700;color:#0f172a;font-size:15px">Keshavv Products — Oil Business Manager</div>
+<div style="font-size:13px;color:#1d4ed8;margin-top:2px">Version ${BUILD_INFO.ver} · Brands: Kalesar Farms, DePal</div>
+<div style="font-size:12px;color:#94a3b8;margin-top:2px">GSTIN: 06CMFPM1632M1ZY · Yamunanagar, Haryana</div>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+<div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;padding:11px 13px">
+<div style="font-size:11px;color:#16a34a;font-weight:600;margin-bottom:3px">🔨 ${BUILD_INFO.builtLabel}</div>
+<div style="font-size:13px;font-weight:600;color:#14532d">${BUILD_INFO.builtAt}</div>
+<div style="font-size:11px;color:#86efac;margin-top:2px">Claude द्वारा</div>
+</div>
+<div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:11px 13px">
+<div style="font-size:11px;color:#1d4ed8;font-weight:600;margin-bottom:3px">☁️ अपलोड किया</div>
+<div id="uploadTimeDisp" style="font-size:13px;font-weight:600;color:#1e3a8a">${localStorage.getItem('kp_upload_time')||'—'}</div>
+<div style="font-size:11px;color:#93c5fd;margin-top:2px">GitHub Pages पर</div>
+</div>
+</div>
+<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+<button class="btn sm sec" onclick="setUploadTime()" style="font-size:12px">📅 अपलोड time set करें</button>
+<button class="btn sm sec" onclick="setUploadTimeNow()" style="font-size:12px">⏱ अभी का time लगाएँ</button>
+</div>
+</div></div>`};
+function setUploadTime(){const v=prompt('अपलोड किया — समय लिखें (जैसे: 6 Dec 2026, 10:15 AM IST):',localStorage.getItem('kp_upload_time')||'');if(v!==null&&v.trim()){localStorage.setItem('kp_upload_time',v.trim());render();toast('अपलोड time save किया ✓')}}
+function setUploadTimeNow(){const n=new Date();const ist=new Intl.DateTimeFormat('en-IN',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',hour12:true,timeZone:'Asia/Kolkata'}).format(n)+' IST';localStorage.setItem('kp_upload_time',ist);render();toast('अपलोड time set: '+ist)}
 function saveFirm(){['name','address','gstin','state','bank','terms','creditDays','amazonUrl'].forEach(k=>D.firm[k]=document.getElementById('fm_'+k).value);D.firm.creditDays=+D.firm.creditDays||7;save();toast('Saved')}
 function restore(inp){const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d.sales||!d.parties)throw 0;if(!confirm('Replace all current data with this backup?'))return;D=migrate(d);save();toast('Restored');render()}catch(e){alert('Not a valid backup file')}};r.readAsText(inp.files[0])}
 
@@ -1610,6 +1720,240 @@ function login(){const pr=new firebase.auth.GoogleAuthProvider();pr.setCustomPar
 function logout(){firebase.auth().signOut()}
 initFirebase();
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+
+/* ---- PWA Install Banner ---- */
+let _deferredPrompt=null;
+function pwaIsInstalled(){return window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true}
+function pwaDevice(){const ua=navigator.userAgent;if(/iPad|iPhone|iPod/.test(ua))return'ios';if(/Android/.test(ua))return'android';return'desktop'}
+function pwaShowBanner(){if(pwaIsInstalled())return;if(localStorage.getItem('kp_pwa_dismissed')==='1')return;setTimeout(()=>{document.getElementById('pwaBanner').classList.add('show')},2500)}
+function pwaDismiss(){document.getElementById('pwaBanner').classList.remove('show');localStorage.setItem('kp_pwa_dismissed','1')}
+function pwaInstallNow(){if(_deferredPrompt){_deferredPrompt.prompt();_deferredPrompt.userChoice.then(r=>{if(r.outcome==='accepted'){document.getElementById('pwaBanner').classList.remove('show');localStorage.setItem('kp_pwa_dismissed','1');toast('App install हो रहा है... ✓')}_deferredPrompt=null})}}
+function pwaShowGuide(){
+  const dev=pwaDevice();
+  let sub='',steps=[];
+  if(dev==='ios'){
+    sub='iPhone / iPad पर Safari से करें';
+    steps=[
+      {n:'1',t:'नीचे <b>Share बटन</b> दबाएँ — यह बटन है: <b style="font-size:18px">⎙</b>'},
+      {n:'2',t:'ऊपर-नीचे scroll करें, <b>"Add to Home Screen"</b> option ढूँढें'},
+      {n:'3',t:'नाम <b>"Keshavv"</b> रहने दें और <b>Add</b> दबाएँ'},
+      {n:'4',t:'Home Screen पर <b>Kalesar Farms का icon</b> दिखेगा — बस tap करके खोलें!'},
+    ];
+  } else if(dev==='android'){
+    sub='Android पर Chrome से करें';
+    steps=[
+      {n:'1',t:'ऊपर दाईं तरफ <b>⋮ (तीन dots)</b> menu दबाएँ'},
+      {n:'2',t:'<b>"Add to Home screen"</b> या <b>"Install app"</b> option दबाएँ'},
+      {n:'3',t:'<b>Install / Add</b> confirm करें'},
+      {n:'4',t:'Home Screen पर <b>Keshavv app icon</b> दिखेगा!'},
+    ];
+  } else {
+    sub='Desktop / Laptop पर करें';
+    steps=[
+      {n:'1',t:'Address bar में दाईं तरफ <b>Install icon (⊕)</b> दिखेगा'},
+      {n:'2',t:'उस पर click करें और <b>Install</b> दबाएँ'},
+      {n:'3',t:'App desktop पर shortcut बन जाएगा'},
+    ];
+  }
+  document.getElementById('pwaModalSub').textContent=sub;
+  document.getElementById('pwaSteps').innerHTML=steps.map(s=>`<div class="pm-step"><div class="pm-num">${s.n}</div><div class="pm-txt">${s.t}</div></div>`).join('');
+  document.getElementById('pwaModal').classList.add('show');
+}
+function pwaCloseModal(){document.getElementById('pwaModal').classList.remove('show');pwaDismiss()}
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();_deferredPrompt=e;document.getElementById('pwaInstallBtn').style.display='';});
+window.addEventListener('appinstalled',()=>{document.getElementById('pwaBanner').classList.remove('show');localStorage.setItem('kp_pwa_dismissed','1');toast('App install हो गया! ✓')});
+pwaShowBanner();
+
+/* ============================================================
+   GLOBAL SEARCH  (🔍)
+   ============================================================ */
+function gSearchOpen(){
+  document.getElementById('gSearch').classList.add('show');
+  setTimeout(()=>document.getElementById('gsInput').focus(),80);
+  gsRender('');
+}
+function gSearchClose(){
+  document.getElementById('gSearch').classList.remove('show');
+  document.getElementById('gsInput').value='';
+}
+function gsRender(q){
+  const el=document.getElementById('gsResults');
+  q=(q||'').trim().toLowerCase();
+  if(!q){el.innerHTML='<div id="gsEmpty">🔍 Party, bill no, product, amount लिखें</div>';return}
+  const rows=[];
+  /* Bills */
+  (D.sales||[]).forEach(s=>{
+    const p=D.parties?.find(x=>x.id===s.partyId);
+    const pn=p?p.name:'';
+    const str=(s.no+' '+pn+' '+s.total+' '+s.date).toLowerCase();
+    if(str.includes(q)) rows.push({type:'bill',icon:'🧾',bg:'#eff6ff',s});
+  });
+  /* Parties */
+  (D.parties||[]).forEach(p=>{
+    if((p.name+' '+(p.phone||'')).toLowerCase().includes(q))
+      rows.push({type:'party',icon:'👤',bg:'#f0fdf4',p});
+  });
+  /* Products */
+  (D.products||[]).forEach(pr=>{
+    if(pr.name.toLowerCase().includes(q))
+      rows.push({type:'product',icon:'🫙',bg:'#fffbeb',pr});
+  });
+  if(!rows.length){el.innerHTML='<div id="gsEmpty">कोई नतीजा नहीं मिला — दूसरा शब्द try करें</div>';return}
+  /* group */
+  const bills=rows.filter(r=>r.type==='bill');
+  const parties=rows.filter(r=>r.type==='party');
+  const prods=rows.filter(r=>r.type==='product');
+  let html='';
+  if(bills.length){
+    html+=`<div class="gs-sec">📄 बिल (${bills.length})</div>`;
+    bills.slice(0,10).forEach(r=>{
+      const p=D.parties?.find(x=>x.id===r.s.partyId);
+      html+=`<div class="gs-row" onclick="gsGoBill('${r.s.id}')">
+        <div class="gs-icon" style="background:#eff6ff">🧾</div>
+        <div class="gs-info"><div class="gs-title">${esc(r.s.no)} — ${esc(p?p.name:'Unknown')}</div><div class="gs-sub">${r.s.date}</div></div>
+        <div class="gs-amt">₹${fmt0(r.s.total)}</div></div>`;
+    });
+  }
+  if(parties.length){
+    html+=`<div class="gs-sec">👤 Party (${parties.length})</div>`;
+    parties.slice(0,8).forEach(r=>{
+      html+=`<div class="gs-row" onclick="gsGoParty('${r.p.id}')">
+        <div class="gs-icon" style="background:#f0fdf4">👤</div>
+        <div class="gs-info"><div class="gs-title">${esc(r.p.name)}</div><div class="gs-sub">${esc(r.p.phone||r.p.address||'')}</div></div></div>`;
+    });
+  }
+  if(prods.length){
+    html+=`<div class="gs-sec">🫙 Product (${prods.length})</div>`;
+    prods.slice(0,8).forEach(r=>{
+      const rk=r.pr.rate?`₹${r.pr.rate}`:'—';
+      html+=`<div class="gs-row" onclick="gsGoProduct('${r.pr.id}')">
+        <div class="gs-icon" style="background:#fffbeb">🫙</div>
+        <div class="gs-info"><div class="gs-title">${esc(r.pr.name)}</div><div class="gs-sub">${esc(r.pr.oil||'')} · ${esc(r.pr.size||'')}</div></div>
+        <div class="gs-amt">${rk}</div></div>`;
+    });
+  }
+  el.innerHTML=html;
+}
+function gsGoBill(id){
+  gSearchClose();
+  billQ=id;go('bills');
+  setTimeout(()=>{
+    const row=document.querySelector(`[data-bid="${id}"]`);
+    if(row)row.scrollIntoView({block:'center',behavior:'smooth'});
+  },400);
+}
+function gsGoParty(id){
+  gSearchClose();
+  go('ledger');
+  setTimeout(()=>{
+    const sel=document.querySelector('select[onchange*="bkAcc"]')||document.querySelector('select');
+    if(sel){const opt=[...sel.options].find(o=>o.value===id);if(opt){sel.value=id;sel.dispatchEvent(new Event('change'))}}
+  },400);
+}
+function gsGoProduct(id){
+  gSearchClose();
+  go('products');
+  setTimeout(()=>{
+    const row=document.querySelector(`[data-pid="${id}"]`);
+    if(row)row.scrollIntoView({block:'center',behavior:'smooth'});
+  },400);
+}
+
+/* ============================================================
+   GLOBAL CAMERA  (📷)
+   ============================================================ */
+function gCamOpen(){
+  if(!FIREBASE_CONFIG.apiKey)return alert('Photo reading live app पर ही काम करती है।\nGitHub Pages link पर open करें।');
+  document.getElementById('gCam').classList.add('show');
+}
+function gCamClose(){
+  document.getElementById('gCam').classList.remove('show');
+  document.getElementById('gcamStatus').style.display='none';
+  document.getElementById('gcamStatus').textContent='';
+}
+function gCamPick(type){
+  /* type: 'bill' | 'counter' | 'ghani' | 'auto' */
+  let inp=document.getElementById('gcamFile');
+  if(!inp){inp=document.createElement('input');inp.type='file';inp.accept='image/*';inp.setAttribute('capture','environment');inp.id='gcamFile';inp.style.display='none';document.body.appendChild(inp)}
+  inp.onchange=()=>gCamRead(inp,type);
+  inp.value='';inp.click();
+}
+async function gCamRead(inp,type){
+  if(!inp.files||!inp.files[0])return;
+  const file=inp.files[0];
+  const st=document.getElementById('gcamStatus');
+  st.style.display='block';
+  st.textContent='📸 Photo पढ़ी जा रही है...';
+  try{
+    const b64=await imgToB64(file);
+    const imgPart={inlineData:{data:b64,mimeType:'image/jpeg'}};
+    let detected=type;
+    /* Auto-detect type if 'auto' */
+    if(type==='auto'){
+      st.textContent='🤖 AI detect कर रही है क्या है photo में...';
+      const detectPrompt=`You are reading a business document from an Indian oil shop (cold-pressed oils — Kalesar Farms / DePal brand, Yamunanagar Haryana).
+Look at this photo and tell me: what type of document is this?
+Options:
+- "bill" = a sales invoice / bill / multiple bills from one photo
+- "counter" = a handwritten daily counter sale list (items sold today at shop)
+- "ghani" = a production/ghani report (oil production quantities)
+Respond with ONLY a JSON object: {"type":"bill"} or {"type":"counter"} or {"type":"ghani"} or {"type":"unknown"}`;
+      const res=await aiRead([detectPrompt,imgPart]);
+      detected=(res&&res.type&&['bill','counter','ghani'].includes(res.type))?res.type:'bill';
+      st.textContent=`✅ Detected: ${detected==='bill'?'Bill/Invoice':detected==='counter'?'Counter Sale':'Ghani Report'} — खोल रहे हैं...`;
+    } else {
+      const lbl=type==='bill'?'Bills':type==='counter'?'Counter Sale':'Ghani';
+      st.textContent=`📋 ${lbl} form खोल रहे हैं...`;
+    }
+    gCamClose();
+    /* Navigate and trigger the right photo function */
+    setTimeout(()=>{
+      if(detected==='bill'){go('sale');setTimeout(()=>mbPhoto(),300)}
+      else if(detected==='counter'){go('counter');setTimeout(()=>csPhoto(),300)}
+      else{go('ghani');setTimeout(()=>ghPhoto(),300)}
+    },200);
+  }catch(e){
+    st.textContent='❌ Error: '+(e.message||'कुछ गड़बड़ हुई');
+    setTimeout(()=>gCamClose(),2500);
+  }
+}
 </script>
+
+<!-- Global Search Overlay -->
+<div id="gSearch" onclick="if(event.target===this)gSearchClose()">
+  <div id="gsWrap">
+    <div id="gsBar">
+      <span style="font-size:18px;flex-shrink:0">🔍</span>
+      <input id="gsInput" type="search" inputmode="search" placeholder="Party, bill no, product, amount..." autocomplete="off" oninput="gsRender(this.value)" onkeydown="if(event.key==='Escape')gSearchClose()">
+      <button id="gsClose" onclick="gSearchClose()">बंद करें</button>
+    </div>
+    <div id="gsResults"><div id="gsEmpty">🔍 Party, bill no, product, amount लिखें</div></div>
+  </div>
+</div>
+
+<!-- Global Camera Modal -->
+<div id="gCam" onclick="if(event.target===this)gCamClose()">
+  <div id="gCamBox">
+    <h3>📷 Photo से Entry</h3>
+    <p>क्या है इस photo में? चुनें — या Auto-Detect करने दें।</p>
+    <div class="gcam-opts">
+      <div class="gcam-opt" onclick="gCamPick('auto')">
+        <span>🤖</span><b>Auto Detect</b><small>AI खुद पहचानेगी</small>
+      </div>
+      <div class="gcam-opt" onclick="gCamPick('bill')">
+        <span>🧾</span><b>Bill / Invoice</b><small>Tax invoice photo</small>
+      </div>
+      <div class="gcam-opt" onclick="gCamPick('counter')">
+        <span>📋</span><b>Counter Sale</b><small>आज की दुकान list</small>
+      </div>
+      <div class="gcam-opt" onclick="gCamPick('ghani')">
+        <span>⚙️</span><b>Ghani Report</b><small>Production report</small>
+      </div>
+    </div>
+    <div id="gcamStatus"></div>
+    <button class="gcam-cancel" onclick="gCamClose()">रद्द करें</button>
+  </div>
+</div>
+
 </body>
 </html>
