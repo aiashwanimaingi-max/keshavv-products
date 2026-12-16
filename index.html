@@ -196,7 +196,8 @@ header .logo{width:30px;height:30px;border-radius:8px}
  #more .mg-actions button:active{transform:scale(.97)}
  #more .mg-btn-backup{background:#ecfdf5;color:#065f46}
  #more .mg-btn-refresh{background:#eff6ff;color:#1e40af}
- #more .mg-btn-settings{background:#f8fafc;color:#334155;border:1px solid #e2e8f0!important;grid-column:1/-1}
+ #more .mg-btn-restore{background:#fff7ed;color:#9a3412;border-radius:14px;padding:12px 10px;font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;width:100%;box-sizing:border-box}
+ #more .mg-btn-settings{background:#f8fafc;color:#334155;border:1px solid #e2e8f0!important}
  .toast{bottom:calc(90px + env(safe-area-inset-bottom))}
  #pwaBanner{padding-bottom:calc(20px + env(safe-area-inset-bottom))}
 }
@@ -375,7 +376,7 @@ td.bb{white-space:nowrap}
 </style>
 </head>
 <body>
-<header><img src="icon-192.png" alt="" class="logo" onerror="this.style.display='none'"><div style="flex:1;min-width:0"><h1 style="margin:0">Keshavv Products <span style="font-size:12px;opacity:.7;font-weight:400">· Kalesar Farms & DePal</span></h1><div id="hdrVerLine" style="font-size:11px;color:rgba(255,255,255,.55);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Update 12 · Created 6 Dec 2026 · Updated 16 Dec 2026</div></div><span class="ver">Update 12</span><button class="hdr-icon" onclick="gSearchOpen()" title="Search" aria-label="Search">🔍</button><button class="hdr-icon" onclick="gCamOpen()" title="Camera" aria-label="Camera">📷</button><span class="sync" id="syncSt">Local</span><button class="btn sm sec" id="outBtn" style="display:none" onclick="logout()">Logout</button></header>
+<header><img src="icon-192.png" alt="" class="logo" onerror="this.style.display='none'"><div style="flex:1;min-width:0"><h1 style="margin:0">Keshavv Products <span style="font-size:12px;opacity:.7;font-weight:400">· Kalesar Farms & DePal</span></h1><div id="hdrVerLine" style="font-size:11px;color:rgba(255,255,255,.55);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Update 14 · Created 6 Dec 2026 · Updated 16 Dec 2026</div></div><span class="ver">Update 14</span><button class="hdr-icon" onclick="gSearchOpen()" title="Search" aria-label="Search">🔍</button><button class="hdr-icon" onclick="gCamOpen()" title="Camera" aria-label="Camera">📷</button><span class="sync" id="syncSt">Local</span><button class="btn sm sec" id="outBtn" style="display:none" onclick="logout()">Logout</button></header>
 <div id="login" class="card" style="max-width:420px;margin:70px auto;text-align:center;padding:36px 28px;border-radius:20px;box-shadow:0 8px 40px rgba(26,86,219,.13)">
   <div style="width:72px;height:72px;background:linear-gradient(135deg,#1e3a8a,#2563eb);border-radius:18px;margin:0 auto 20px;display:flex;align-items:center;justify-content:center">
     <span style="font-size:36px">🫙</span>
@@ -392,7 +393,7 @@ td.bb{white-space:nowrap}
 <nav id="nav"></nav>
 <main id="main"></main>
 <footer style="text-align:center;padding:18px 16px 28px;font-size:12px;color:#94a3b8;border-top:1px solid #e2e8f0;margin-top:8px">
-  Keshavv Products — Oil Business Manager &nbsp;·&nbsp; <b style="color:#1d4ed8">Update 12</b> &nbsp;·&nbsp; Dec 2026
+  Keshavv Products — Oil Business Manager &nbsp;·&nbsp; <b style="color:#1d4ed8">Update 14</b> &nbsp;·&nbsp; Dec 2026
 </footer>
 <div id="more" onclick="if(event.target===this)toggleMore(false)"></div>
 <nav id="bnav"></nav>
@@ -437,8 +438,8 @@ const MAIN_OWNER = "keshavvashwani@gmail.com"; // always has full access + Users
 const DEFAULT_USERS = {"deepanshumaingi@gmail.com":{name:"Deepanshu",role:"manager"},"pallavikatyal23@gmail.com":{name:"Pallavi",role:"manager"}};
 // Build & version info — updated by Claude each time a new version is generated
 const BUILD_INFO = {
-  ver: "12",                              // सीधा serial update number (पहले v2.10 था)
-  builtAt: "16 Dec 2026, 7:30 PM IST",   // जब Claude ने file बनाई
+  ver: "14",                              // सीधा serial update number (पहले v2.10 था)
+  builtAt: "16 Dec 2026, 8:30 PM IST",   // जब Claude ने file बनाई
   builtLabel: "बनाया",
   createdDate: "6 Dec 2026",             // पहली बार बनाई
   updatedAt: "16 Dec 2026"  // आखिरी update
@@ -555,7 +556,7 @@ const ICON={users:'🔐',dash:'🏠',orders:'🧾',sale:'➕',counter:'🏪',bil
 function render(){TABS=myTabs();if(!TABS.some(x=>x[0]===tab)){tab=TABS[0][0];tabArg=null}document.getElementById('nav').innerHTML=TABS.map(([k,l])=>`<button class="${k===tab?'on':''}" onclick="go('${k}')">${l}</button>`).join('');
  let B=[['dash','Home'],['orders','Orders'],['sale','Bill'],['ghani','Ghani'],['stock','Stock']].filter(b=>TABS.some(x=>x[0]===b[0]));if(B.length>4)B=B.filter(b=>b[0]!=='ghani');
  document.getElementById('bnav').innerHTML=B.map(([k,l])=>`<button class="${k===tab?'on':''}" onclick="${k==='sale'?'cart=null;':''}go('${k}')"><span>${ICON[k]}</span>${l}</button>`).join('')+`<button class="${B.some(b=>b[0]===tab)?'':'on'}" onclick="toggleMore()"><span>☰</span>More</button>`;
- document.getElementById('more').innerHTML=`<div class="mg"><div class="mg-handle"></div><div class="mg-title">All Sections</div><div class="mg-grid">${TABS.map(([k,l])=>`<button onclick="toggleMore(false);${k==='sale'?'cart=null;':''}go('${k}')"><span>${ICON[k]||'•'}</span>${l}</button>`).join('')}</div><div class="mg-divider"></div><div class="mg-title">Quick Actions</div><div class="mg-actions"><button class="mg-btn-backup" onclick="toggleMore(false);backupNow()"><span style="font-size:17px">💾</span>Backup</button><button class="mg-btn-refresh" onclick="toggleMore(false);refreshNow()"><span style="font-size:17px">🔄</span>Refresh</button><button class="mg-btn-settings" onclick="toggleMore(false);go('settings')"><span style="font-size:16px">⚙️</span> Settings</button></div></div>`;
+ document.getElementById('more').innerHTML=`<div class="mg"><div class="mg-handle"></div><div class="mg-title">All Sections</div><div class="mg-grid">${TABS.map(([k,l])=>`<button onclick="toggleMore(false);${k==='sale'?'cart=null;':''}go('${k}')"><span>${ICON[k]||'•'}</span>${l}</button>`).join('')}</div><div class="mg-divider"></div><div class="mg-title">Quick Actions</div><div class="mg-actions"><button class="mg-btn-backup" onclick="toggleMore(false);backupNow()"><span style="font-size:17px">💾</span>Backup</button><label class="mg-btn-restore"><span style="font-size:17px">📂</span>Restore<input type="file" accept=".json" style="display:none" onchange="toggleMore(false);restore(this)"></label><button class="mg-btn-refresh" onclick="toggleMore(false);refreshNow()"><span style="font-size:17px">🔄</span>Refresh</button><button class="mg-btn-settings" onclick="toggleMore(false);go('settings')"><span style="font-size:16px">⚙️</span> Settings</button></div></div>`;
  document.getElementById('main').innerHTML=(V[tab]||V.dash)(tabArg)}
 function toggleMore(v){const m=document.getElementById('more');const willShow=v===undefined?!m.classList.contains('show'):v;m.classList.toggle('show',willShow);if(willShow)modalOpen();else modalClose()}
 
@@ -1755,6 +1756,10 @@ V.settings=()=>{const f=D.firm;return `<div class="card"><h2>Firm details (print
  <div id="tally_preview"></div>
  <div class="acts"><label class="btn sec" style="margin:0;color:var(--ink)">📂 Excel file चुनें (.xlsx)<input type="file" accept=".xlsx,.xls" style="display:none" onchange="tallyLoad(this)"></label>
  <button class="btn" id="tally_btn" style="display:none" onclick="tallyImport()">✅ Import करें</button></div></div>
+ <div class="card"><h2>📄 Upload Tally Ledger (PDF)</h2>
+ <p class="muted">Upload a Tally "Account Ledger" PDF of one party. The app checks each bill and receipt and adds only the ones that are missing. Nothing is added until you tick and confirm.</p>
+ <div class="acts"><label class="btn sec" style="margin:0;color:var(--ink)">📄 Choose ledger PDF<input type="file" accept="application/pdf,.pdf" style="display:none" onchange="tlLoad(this)"></label></div>
+ <div id="tl_box">${tlHtml()}</div></div>
  <div class="card"><h2>Backup</h2><p class="muted">Download a backup file now and then. You can restore it on any device.</p>
  <div class="acts"><button class="btn sec" onclick="dl('keshavv-backup-'+today()+'.json',JSON.stringify(D),'application/json')">Download backup</button><label class="btn sec" style="margin:0;color:var(--ink)">Restore backup<input type="file" accept=".json" style="display:none" onchange="restore(this)"></label></div></div>
  <div class="card"><h2>📲 Home Screen App</h2><p class="muted">Keshavv Products को iPhone / Android Home Screen पर add करें — बिना browser खोले, full screen में चलेगा।</p><div class="acts"><button class="btn sec" onclick="pwaShowGuide()">📋 कैसे Add करें — देखें</button></div></div>
@@ -1919,6 +1924,69 @@ function tallyImport(){
   document.getElementById('tally_btn').style.display='none';
   toast(`${added} Tally entries import हुईं`);
 }
+
+/* ---------- TALLY LEDGER (PDF): add only the missing bills / receipts ---------- */
+var tl=null; // {party,pid,opening,closing,tD,tC,cD,cC,rows:[{on,kind,date,no,acc,amount,note,st}],skip:[]}
+function tlNum(s){return parseFloat(String(s).replace(/,/g,''))}
+function tlGroupLines(items){
+ const rows=[];items.forEach(it=>{if(!it.str||!it.str.trim())return;const y=Math.round(it.transform[5]),x=it.transform[4];let r=rows.find(q=>Math.abs(q.y-y)<=2);if(!r){r={y,a:[]};rows.push(r)}r.a.push({x,s:it.str})});
+ rows.sort((a,b)=>b.y-a.y);return rows.map(r=>r.a.sort((p,q)=>p.x-q.x).map(z=>z.s).join(' ').replace(/\s+/g,' ').trim())}
+function tlParse(lines){
+ const o={party:'',from:'',opening:null,closing:null,tD:null,tC:null,rows:[],skip:[]};
+ lines.forEach(l=>{let m;
+  if((m=l.match(/^Account\s*:\s*(.+?)\s+From\s+(\d{1,2})-(\d{1,2})-(\d{4})/i))){o.party=m[1].trim();o.from=m[4]+'-'+m[3].padStart(2,'0')+'-'+m[2].padStart(2,'0');return}
+  if((m=l.match(/Opening Bal\.?\s*=\s*Rs\.?\s*([\d,]+\.\d\d)\s*(Dr|Cr)?/i))){o.opening=tlNum(m[1])*(/^cr$/i.test(m[2]||'')?-1:1);return}
+  if((m=l.match(/^Closing Bal\.?\s*=\s*Rs\.?\s*([\d,]+\.\d\d)\s*(Dr|Cr)?/i))){o.closing=tlNum(m[1])*(/^cr$/i.test(m[2]||'')?-1:1);return}
+  if((m=l.match(/^Total\s+([\d,]+\.\d\d)\s+([\d,]+\.\d\d)/))){o.tD=tlNum(m[1]);o.tC=tlNum(m[2]);return}
+  m=l.match(/^(\d{2})-(\d{2})-(\d{4})\s+(\S+)\s+(.*)$/);if(!m)return;
+  const date=m[3]+'-'+m[2]+'-'+m[1],type=m[4],rest=m[5];
+  const nums=[...rest.matchAll(/(\d[\d,]*\.\d\d)/g)];
+  if(!nums.length){o.skip.push(l);return}
+  const first=nums[0],amt=tlNum(first[1]),desc=rest.slice(0,first.index).trim();
+  const tail=rest.slice(nums[nums.length-1].index+nums[nums.length-1][1].length).replace(/^\s*(Dr|Cr)\b/i,'').trim();
+  if(/^sale$/i.test(type)){const no=desc.split(/\s+/)[0];if(!no){o.skip.push(l);return}o.rows.push({kind:'sale',date,no,acc:'',amount:amt,note:''});}
+  else if(/^rcpt$/i.test(type)){o.rows.push({kind:'rcpt',date,no:'',acc:desc,amount:amt,note:tail});}
+  else o.skip.push(l)});
+ o.cD=o.rows.filter(r=>r.kind==='sale').reduce((a,r)=>a+r.amount,0);o.cC=o.rows.filter(r=>r.kind==='rcpt').reduce((a,r)=>a+r.amount,0);return o}
+function tlFindParty(name){const n=(name||'').toLowerCase().trim();return (D.parties||[]).find(p=>p.name.toLowerCase().trim()===n)||null}
+function tlMark(){const used=new Set();tl.rows.forEach(r=>{
+ if(r.kind==='sale')r.st=D.sales.some(s=>s.no===r.no&&s.partyId===tl.pid)?'exists':'new';
+ else{const f=D.receipts.find(x=>x.partyId===tl.pid&&x.date===r.date&&Math.abs(x.amount-r.amount)<0.5&&!used.has(x.id));if(f){used.add(f.id);r.st='exists'}else r.st='new'}
+ r.on=r.st==='new'})}
+async function tlLoad(inp){const f=inp.files&&inp.files[0];inp.value='';if(!f)return;
+ const box=document.getElementById('tl_box');box.innerHTML='<p class="muted">Reading PDF…</p>';
+ try{
+  if(!window.pdfjsLib){try{await loadScript('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js')}catch(e){await loadScript('https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js')}
+   pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'}
+  const doc=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise;let lines=[];
+  for(let p=1;p<=doc.numPages;p++){const pg=await doc.getPage(p);const tc=await pg.getTextContent();lines=lines.concat(tlGroupLines(tc.items))}
+  const o=tlParse(lines);if(!o.rows.length){tl=null;box.innerHTML='<p class="al amber">No bills or receipts found. This works only with a Tally "Account Ledger" PDF.</p>';return}
+  const p=tlFindParty(o.party);o.pid=p?p.id:null;tl=o;if(p)tlMark();tlRefresh()
+ }catch(e){tl=null;box.innerHTML='<p class="al amber">Could not read the PDF ('+esc(e&&e.message||String(e))+'). Check the internet and try again.</p>'}}
+function tlRefresh(){const b=document.getElementById('tl_box');if(b)b.innerHTML=tlHtml()}
+function tlHtml(){if(!tl)return '';
+ const chk=[];
+ if(tl.tD!=null)chk.push(Math.abs(tl.tD-tl.cD)<0.5&&Math.abs(tl.tC-tl.cC)<0.5?'✔ Totals match the PDF':'⚠ Totals do NOT match the PDF — do not add, send me this PDF');
+ if(tl.opening!=null&&tl.closing!=null)chk.push(Math.abs(tl.opening+tl.cD-tl.cC-tl.closing)<0.5?'✔ Opening + bills − receipts = Closing '+fmt(tl.closing):'⚠ Closing balance does not add up');
+ const bad=chk.some(c=>c.startsWith('⚠'));
+ if(!tl.pid)return `<div class="al amber"><b>${esc(tl.party)}</b> is not in Parties.<div class="acts"><button class="btn" onclick="tlMakeParty()">➕ Create this party (opening ${fmt(tl.opening||0)})</button><button class="btn sec" onclick="tl=null;tlRefresh()">Cancel</button></div><span class="muted">Address, GSTIN and phone can be filled later in Parties.</span></div>`;
+ const on=tl.rows.filter(r=>r.on),nNew=tl.rows.filter(r=>r.st==='new').length;
+ const ap=party(tl.pid);const opDiff=tl.opening!=null&&Math.abs((+ap.opening||0)-tl.opening)>0.5?`<div class="al amber">Opening balance in PDF is ${fmt(tl.opening)}, in the app it is ${fmt(+ap.opening||0)}. I do not change it — check in Parties.</div>`:'';
+ return `<div style="margin-top:10px"><b>${esc(ap.name)}</b> · ${tl.rows.length} lines in PDF · <b>${nNew}</b> missing in app
+ <div class="muted" style="margin:4px 0">${chk.join('<br>')}</div>${opDiff}
+ ${tl.skip.length?`<div class="al amber">${tl.skip.length} line(s) of another type were skipped (not a bill or receipt).</div>`:''}
+ <div class="tw"><table><tr><th></th><th>Date</th><th>Entry</th><th class="n">₹</th><th>In app?</th></tr>
+ ${tl.rows.map((r,i)=>`<tr${r.st==='exists'?' style="opacity:.55"':''}><td><input type="checkbox" ${r.on?'checked':''} onchange="tl.rows[${i}].on=this.checked;tlRefresh()"></td><td>${dmy(r.date)}</td><td>${r.kind==='sale'?'Bill '+esc(r.no):'Receipt · '+esc(r.acc)+(r.note?' · '+esc(r.note):'')}</td><td class="n">${fmt(r.amount)}</td><td>${r.st==='new'?'<b style="color:#15803d">✔ New</b>':'= Exists'}</td></tr>`).join('')}</table></div>
+ <div class="acts"><button class="btn" ${on.length&&!bad?'':'disabled'} onclick="tlAdd()">✅ Add ${on.length} ticked</button><button class="btn sec" onclick="tl=null;tlRefresh()">Cancel</button></div>
+ <p class="muted">Bills are added without item details (like old Tally bills). Take a backup first.</p></div>`}
+function tlMakeParty(){if(!tl||tl.pid)return;if(tlFindParty(tl.party))return toast('Party already exists');
+ D.parties.push({id:uid(),name:tl.party,address:'',gstin:'',phone:'',state:'',opening:tl.opening||0,openingDate:tl.from||today()});save();tl.pid=D.parties[D.parties.length-1].id;tlMark();tlRefresh();toast('Party created')}
+function tlAdd(){if(!tl||!tl.pid)return;const sel=tl.rows.filter(r=>r.on);if(!sel.length)return toast('Nothing ticked');
+ if(!confirm('Add '+sel.length+' entr'+(sel.length===1?'y':'ies')+' to '+party(tl.pid).name+'?'))return;
+ const t0=Date.now();let ns=0,nr=0;
+ sel.forEach((r,i)=>{if(r.kind==='sale'){D.sales.push({id:'tl_'+t0+'_'+i,at:t0+i,no:r.no,date:r.date,partyId:tl.pid,items:[],total:r.amount,note:'',imported:true,tallyImport:true,tallyRef:r.no+'|'+r.date,igst:false});ns++}
+  else{D.receipts.push({id:uid(),date:r.date,partyId:tl.pid,amount:r.amount,type:/return/i.test(r.note||'')?'Return':'Payment',mode:r.acc||'Other',note:r.note||''});nr++}});
+ const pid=tl.pid;save();tl=null;tlRefresh();toast(`${ns} bill(s) and ${nr} receipt(s) added · balance ${fmt(Math.abs(balance(pid)))} ${balance(pid)>=0?'Dr':'Cr'}`)}
 /* ---------- USERS CONSOLE ---------- */
 let usersRef=null,uf=null;
 V.users=()=>{if(ME.role!=='owner')return '<div class="card">Only owner can manage users.</div>';
