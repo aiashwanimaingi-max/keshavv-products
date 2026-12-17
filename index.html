@@ -414,8 +414,8 @@ tr:hover td{background:#fffaf0}
 main>*{animation:fadeIn .35s ease both}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 /* quick stock sheet */
-#stkBox,#ebBox{display:none;position:fixed;inset:0;z-index:80;background:rgba(28,25,23,.6);align-items:center;justify-content:center;padding:14px;backdrop-filter:blur(3px)}
-#stkBox .sk-card,#ebBox .sk-card{background:#fffdf8;border-radius:22px;max-width:440px;width:100%;max-height:88vh;overflow-y:auto;padding:16px 16px 14px;box-shadow:0 24px 70px rgba(0,0,0,.4)}
+#stkBox,#ebBox,#skBox{display:none;position:fixed;inset:0;z-index:80;background:rgba(28,25,23,.6);align-items:center;justify-content:center;padding:14px;backdrop-filter:blur(3px)}
+#stkBox .sk-card,#ebBox .sk-card,#skBox .sk-card{background:#fffdf8;border-radius:22px;max-width:440px;width:100%;max-height:88vh;overflow-y:auto;padding:16px 16px 14px;box-shadow:0 24px 70px rgba(0,0,0,.4)}
 .sk-h{display:flex;justify-content:space-between;align-items:center;font-size:19px;margin-bottom:4px}
 .sk-h button{border:0;background:#f1e8d2;border-radius:50%;width:34px;height:34px;font-size:16px;cursor:pointer}
 .sk-sec{margin:14px 0 6px;font-weight:800;font-size:13px;letter-spacing:.5px;text-transform:uppercase;color:#14532d;display:flex;justify-content:space-between;border-bottom:2px solid #e0a82e;padding-bottom:4px}
@@ -463,7 +463,7 @@ nav button{padding:11px 13px;font-size:13.5px;min-height:44px}
 </style>
 </head>
 <body>
-<header><img src="icon-192.png" alt="" class="logo" onerror="this.style.display='none'"><div style="flex:1;min-width:0"><h1 style="margin:0">Keshavv Products <span style="font-size:12px;opacity:.7;font-weight:400">· Kalesar Farms & DePal</span></h1><div id="hdrVerLine" style="font-size:11px;color:rgba(255,255,255,.55);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Update 17 · Created 6 Dec 2026 · Updated 17 Dec 2026</div></div><span class="ver">Update 17</span><button class="hdr-icon" onclick="stkOpen()" title="Stock" aria-label="Stock">📦</button><button class="hdr-icon" onclick="gSearchOpen()" title="Search" aria-label="Search">🔍</button><button class="hdr-icon" onclick="gCamOpen()" title="Camera" aria-label="Camera">📷</button><span class="sync" id="syncSt">Local</span><button class="btn sm sec" id="outBtn" style="display:none" onclick="logout()">Logout</button></header>
+<header><img src="icon-192.png" alt="" class="logo" onerror="this.style.display='none'"><div style="flex:1;min-width:0"><h1 style="margin:0">Keshavv Products <span style="font-size:12px;opacity:.7;font-weight:400">· Kalesar Farms & DePal</span></h1><div id="hdrVerLine" style="font-size:11px;color:rgba(255,255,255,.55);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Update 18 · Created 6 Dec 2026 · Updated 17 Dec 2026</div></div><span class="ver">Update 18</span><button class="hdr-icon" onclick="stkOpen()" title="Stock" aria-label="Stock">📦</button><button class="hdr-icon" onclick="gSearchOpen()" title="Search" aria-label="Search">🔍</button><button class="hdr-icon" onclick="gCamOpen()" title="Camera" aria-label="Camera">📷</button><span class="sync" id="syncSt">Local</span><button class="btn sm sec" id="outBtn" style="display:none" onclick="logout()">Logout</button></header>
 <div id="login" class="card" style="max-width:420px;margin:70px auto;text-align:center;padding:36px 28px;border-radius:20px;box-shadow:0 8px 40px rgba(26,86,219,.13)">
   <div style="width:72px;height:72px;background:linear-gradient(135deg,#1e3a8a,#2563eb);border-radius:18px;margin:0 auto 20px;display:flex;align-items:center;justify-content:center">
     <span style="font-size:36px">🫙</span>
@@ -480,7 +480,7 @@ nav button{padding:11px 13px;font-size:13.5px;min-height:44px}
 <nav id="nav"></nav>
 <main id="main"></main>
 <footer style="text-align:center;padding:18px 16px 28px;font-size:12px;color:#94a3b8;border-top:1px solid #e2e8f0;margin-top:8px">
-  Keshavv Products — Oil Business Manager &nbsp;·&nbsp; <b style="color:#1d4ed8">Update 17</b> &nbsp;·&nbsp; Dec 2026
+  Keshavv Products — Oil Business Manager &nbsp;·&nbsp; <b style="color:#1d4ed8">Update 18</b> &nbsp;·&nbsp; Dec 2026
 </footer>
 <div id="more" onclick="if(event.target===this)toggleMore(false)"></div>
 <nav id="bnav"></nav>
@@ -525,8 +525,8 @@ const MAIN_OWNER = "keshavvashwani@gmail.com"; // always has full access + Users
 const DEFAULT_USERS = {"deepanshumaingi@gmail.com":{name:"Deepanshu",role:"manager"},"pallavikatyal23@gmail.com":{name:"Pallavi",role:"manager"}};
 // Build & version info — updated by Claude each time a new version is generated
 const BUILD_INFO = {
-  ver: "17",                              // सीधा serial update number (पहले v2.10 था)
-  builtAt: "17 Dec 2026, 9:50 PM IST",   // जब Claude ने file बनाई
+  ver: "18",                              // सीधा serial update number (पहले v2.10 था)
+  builtAt: "17 Dec 2026, 10:15 PM IST",   // जब Claude ने file बनाई
   builtLabel: "बनाया",
   createdDate: "6 Dec 2026",             // पहली बार बनाई
   updatedAt: "17 Dec 2026"  // आखिरी update
@@ -1498,7 +1498,7 @@ V.stock=()=>{D.stock=D.stock||{start:today(),moves:[]};const st=stockNow();const
  const oilRows=oils.filter(o=>st['oil:'+o]).map(o=>`<tr><td>${esc(o)} Oil</td><td class="n">${st['oil:'+o]} kg <span class="muted">≈ ${fmtL(st['oil:'+o]/KG_PER_L)}</span></td></tr>`).join('');
  const pkRows=D.products.filter(p=>st['pk:'+p.id]).map(p=>`<tr><td>${esc(p.name)}</td><td class="n ${st['pk:'+p.id]<0?'dr':''}">${st['pk:'+p.id]} <span class="muted">· ${fmtL(st['pk:'+p.id]*sizeL(p))}</span></td></tr>`).join('');
  const moves=[...(D.stock.moves||[])].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,40);
- return `<div class="card"><h2>Stock entry</h2><div class="row"><div><label>Date</label><input type="date" value="${sm.date}" onchange="sm.date=this.value"></div><div><label>Type</label><select onchange="sm.type=this.value;render()">${['Seed Purchase','Crushing','Packing','Empty bottles in','Empty count','Adjust'].map(t=>`<option ${t===T?'selected':''}>${t}</option>`).join('')}</select></div></div>${form}
+ return `<div class="card"><h2>Stock entry</h2><button class="btn" style="width:100%;margin-bottom:12px;background:linear-gradient(135deg,#b45309,#f59e0b)!important" onclick="skPhoto()">📷 Stock count from photo — filled &amp; empty bottles</button><div class="row"><div><label>Date</label><input type="date" value="${sm.date}" onchange="sm.date=this.value"></div><div><label>Type</label><select onchange="sm.type=this.value;render()">${['Seed Purchase','Crushing','Packing','Empty bottles in','Empty count','Adjust'].map(t=>`<option ${t===T?'selected':''}>${t}</option>`).join('')}</select></div></div>${form}
  <label>Note</label><input value="${esc(sm.note)}" onchange="sm.note=this.value"><div class="acts"><button class="btn" onclick="saveMove()">Save</button></div></div>
  <div class="grid g1m"><div class="card"><h2>Seeds (quintal)</h2><table>${seedRows||'<tr><td class="muted">None</td></tr>'}</table></div><div class="card"><h2>Loose oil (kg)</h2><table>${oilRows||'<tr><td class="muted">None</td></tr>'}</table></div></div>
  <div class="card"><h2>🫙 Empty bottles</h2><button class="btn" style="width:100%;margin-bottom:10px" onclick="ebCountOpen()">✏️ Count all sizes at once</button>${ebOn()?`<table><tr><th>Size</th><th class="n">Empty pcs</th></tr>${bSizes().map(z=>`<tr><td>${esc(z)}</td><td class="n ${(st['eb:'+z]||0)<0?'dr':''}">${st['eb:'+z]||0}</td></tr>`).join('')}</table><p class="muted">Packing reduces empties automatically (from ${dmy(D.stock.ebFrom)}). Add purchases with “Empty bottles in”.</p>`:`<p class="muted">Not started yet. Choose “Empty count” above, count each bottle size and save — after that it tracks itself.</p>`}</div>
@@ -1515,6 +1515,49 @@ function dashTiles(can,money,nPend){
  const col=i=>'tc'+(i%8);
  return `<div class="tiles-h">Quick menu</div><div class="tiles">${A.map((a,i)=>`<button class="tile tcs${i%4}" onclick="${a[2]}"><span class="ti">${a[0]}</span><b>${a[1]}</b></button>`).join('')}${T.map((x,i)=>`<button class="tile ${col(i)}" onclick="${x[3]}"><span class="ti">${x[1]}</span><b>${x[2]}</b>${x[4]?`<em>${x[4]}</em>`:''}</button>`).join('')}</div>`}
 
+
+
+/* ---------- STOCK COUNT FROM PHOTO (filled + empty bottles) ---------- */
+var _sk=null;
+function skPrompt(){return `This is a photo of a handwritten STOCK SHEET from an Indian oil shop (Hindi/English). It may have these sections: loose/unpacked oil ("तेल ढोले", "UNPACKED OIL"), packed bottles ("पैकिंग", "OILS PACKED BOTTLES") and empty bottles ("खाली बोतलें", "EMPTY BOTTLES").
+IGNORE the loose/unpacked oil section completely.
+Part 1 — FILLED (packed) bottles: each row is an oil name, a bottle size and a count. Match it to one product from this list and give its id:
+${D.products.filter(p=>sizeL(p)>0).map(p=>p.id+' = '+p.name).join('\n')}
+Oil words: moongphali/mungfali = Groundnut, nariyal = Coconut, til = Sesame, peeli/pili sarson = Yellow Mustard, kali sarson = Black Mustard, alsi = Flaxseed, badam = Almond. Sizes: a bare "1" = 1 LTR, "1/2" or "500" = 500 ML, "5" or "can" = 5 LTR; 250, 100 as written. If a size is not in the list pick the closest listed size of that oil.
+Part 2 — EMPTY bottles: map each size to one of "100 ML","250 ML","500 ML","1 LTR","5 LTR" ("1" = "1 LTR"; "1/2" or "½" = "500 ML"; "कैनी"/"can" = "5 LTR").
+If a number is crossed out and rewritten, use the final (uncrossed) number. Digits may be Hindi or English.
+Return JSON only: {"filled":[{"pid":"product id or null","text":"the row as written","qty":number}],"empty":{"100 ML":number or null,"250 ML":number or null,"500 ML":number or null,"1 LTR":number or null,"5 LTR":number or null}}`}
+function skPhoto(){if(!FIREBASE_CONFIG.apiKey)return alert('Photo reading works on the live app only.');let inp=document.getElementById('skFile');
+ if(!inp){inp=document.createElement('input');inp.type='file';inp.accept='image/*';inp.id='skFile';inp.style.display='none';inp.onchange=()=>skRead(inp);document.body.appendChild(inp)}inp.value='';inp.click()}
+async function skRead(inp){const f=inp.files[0];if(!f)return;busyMsg('Reading the stock sheet… (about 15 seconds)');
+ try{const b64=await imgToB64(f);const out=await aiRead([{text:skPrompt()},{inlineData:{mimeType:'image/jpeg',data:b64}}]);skShow(out)}
+ catch(e){alert('Could not read the photo ('+String(e&&e.message||e).slice(0,160)+').\nPlease try a clearer photo.')}finally{busyMsg('')}}
+function skShow(out){const fm={},un=[];(out.filled||[]).forEach(l=>{const q=+l.qty;if(!(q>=0)||l.qty===''||l.qty==null)return;const p=D.products.find(x=>x.id===l.pid&&sizeL(x)>0);if(!p){un.push(l.text||'?');return}fm[p.id]=(fm[p.id]||0)+q});
+ const em={};const eo=out.empty||{};bSizes().forEach(z=>{const v=eo[z];if(v!=null&&v!==''&&!isNaN(+v)&&+v>=0)em[z]=Math.round(+v)});
+ if(!Object.keys(fm).length&&!Object.keys(em).length)return alert('No bottle counts found in the photo. Try a clearer photo of the sheet.');
+ _sk={fm,em,un};skHtml()}
+function skHtml(){let b=document.getElementById('skBox');if(!b){b=document.createElement('div');b.id='skBox';b.onclick=e=>{if(e.target===b)skClose()};document.body.appendChild(b)}
+ const st=stockNow(),{fm,em,un}=_sk;const inp=(id,v)=>`<input id="${id}" type="number" inputmode="numeric" min="0" value="${v}" style="width:90px;text-align:right;font-weight:800">`;
+ const eRows=Object.keys(em).map((z,i)=>`<div class="sk-r ok" style="gap:8px"><span style="flex:1">${esc(z)}<br><small class="muted">App now: ${ebOn()?(st['eb:'+z]||0):'not started'}</small></span>${inp('ske_'+i,em[z])}</div>`).join('');
+ const fRows=Object.keys(fm).map((id,i)=>{const p=D.products.find(x=>x.id===id);const cur=st['pk:'+id]||0;return `<div class="sk-r ${fm[id]===cur?'ok':'low'}" style="gap:8px"><span style="flex:1">${esc(p.name)}<br><small class="muted">App now: ${cur}</small></span>${inp('skf_'+i,fm[id])}</div>`}).join('');
+ b.innerHTML=`<div class="sk-card"><div class="sk-h"><b>📦 Stock count from photo</b><button onclick="skClose()">✕</button></div>
+ <p class="muted" style="margin:4px 0 8px">Check every number against the sheet and fix if needed. Saving makes the app stock equal to these numbers. Yellow = different from the app now.</p>
+ ${eRows?`<div class="sk-sec">🫙 Empty bottles</div>${eRows}`:''}
+ ${fRows?`<div class="sk-sec">🍾 Filled bottles</div>${fRows}`:''}
+ ${un.length?`<div class="sk-note" style="margin-top:8px">Not matched (skipped): ${un.map(esc).join(' · ')}</div>`:''}
+ <div class="sk-note" style="margin-top:8px">Loose oil on the sheet is not read. Products not on the sheet stay as they are.</div>
+ <button class="btn" style="width:100%;margin-top:12px" onclick="skSave()">💾 Save stock count</button></div>`;
+ b.style.display='flex';modalOpen()}
+function skClose(){const b=document.getElementById('skBox');if(b)b.style.display='none';modalClose();_sk=null}
+function skSave(){if(!_sk)return;const d0=today(),st=stockNow(),eL=[],fL=[];
+ if(Object.keys(_sk.em).length&&(!D.stock.ebFrom||d0<D.stock.ebFrom))D.stock.ebFrom=d0;
+ const st2=stockNow();
+ Object.keys(_sk.em).forEach((z,i)=>{const e=document.getElementById('ske_'+i);if(!e||e.value==='')return;const n=+e.value;if(isNaN(n)||n<0)return;const d=r2(n-(st2['eb:'+z]||0));if(d)eL.push({key:'eb:'+z,qty:d})});
+ Object.keys(_sk.fm).forEach((id,i)=>{const e=document.getElementById('skf_'+i);if(!e||e.value==='')return;const n=+e.value;if(isNaN(n)||n<0)return;const d=r2(n-(st['pk:'+id]||0));if(d)fL.push({key:'pk:'+id,qty:d})});
+ if(!eL.length&&!fL.length)return toast('Nothing to change — the app already matches the sheet');
+ if(eL.length)D.stock.moves.push({id:uid(),date:d0,type:'Empty count',note:'Physical count (photo)',lines:eL});
+ if(fL.length)D.stock.moves.push({id:uid(),date:d0,type:'Adjust',note:'Physical count of filled bottles (photo)',lines:fL});
+ save();skClose();toast(`Stock count saved (${eL.length} empty, ${fL.length} filled changes)`);render()}
 
 /* ---------- COUNT ALL EMPTY BOTTLE SIZES AT ONCE ---------- */
 const EB_SHEET={'100 ML':26,'250 ML':25,'500 ML':80,'1 LTR':25,'5 LTR':5};
@@ -2356,6 +2399,7 @@ function gCamClose(){
   modalClose();
 }
 function gCamPick(type){
+  if(type==='stock'){gCamClose();return skPhoto()}
   /* type: 'bill' | 'counter' | 'ghani' — counter & ghani use the register reader (1 or many pages) */
   if(type==='counter'||type==='ghani'){const tb=type==='counter'?'counter':'ghani';
     if(!myTabs().some(x=>x[0]===tb))return alert('You do not have access to '+(type==='counter'?'Counter Sale':'Ghani Report')+'.');
@@ -2592,6 +2636,9 @@ function gCamReviewClose(){
       </div>
       <div class="gcam-opt" onclick="gCamPick('ghani')">
         <span>⚙️</span><b>Ghani Report</b><small>Ghani register pages</small>
+      </div>
+      <div class="gcam-opt" onclick="gCamPick('stock')">
+        <span>📦</span><b>Stock Count</b><small>Filled &amp; empty bottles sheet</small>
       </div>
     </div>
     <div id="gcamStatus"></div>
