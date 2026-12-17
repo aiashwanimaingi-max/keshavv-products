@@ -460,10 +460,17 @@ nav button{padding:11px 13px;font-size:13.5px;min-height:44px}
 #bnav button{min-height:56px}
 @media(max-width:600px){.qa2{display:none!important}header h1 span{display:none}header{gap:8px!important;padding-left:10px!important;padding-right:10px!important}header .ver{padding:2px 6px}header .sync{padding:3px 8px;font-size:11px}.hdr-icon{width:32px!important;height:32px!important}.hero2{padding:14px!important}}
 @media(max-width:480px){header .ver{display:none}}
+.eb-badge{position:absolute;top:-4px;right:-4px;background:#dc2626;color:#fff;font-style:normal;font-size:11px;font-weight:700;min-width:17px;height:17px;border-radius:9px;display:flex;align-items:center;justify-content:center;padding:0 4px;border:2px solid #14532d}
+#ebAlBox{display:none;position:fixed;inset:0;z-index:80;background:rgba(28,25,23,.6);align-items:center;justify-content:center;padding:14px;backdrop-filter:blur(3px)}
+#ebAlBox .sk-card{background:#fffdf8;border-radius:22px;max-width:460px;width:100%;max-height:88vh;overflow-y:auto;padding:16px;box-shadow:0 24px 70px rgba(0,0,0,.4)}
+.al-r{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;margin:6px 0;border-left:5px solid #16a34a;background:#f0fdf4}
+.al-r.low{border-color:#f59e0b;background:#fffbeb}.al-r.out{border-color:#dc2626;background:#fef2f2}
+.al-r input{width:64px;padding:6px;border-radius:8px;border:1px solid #cbd5e1;font-size:15px;text-align:right}
+.al-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:18px}.al-h button{border:0;background:#eee;border-radius:50%;width:34px;height:34px;font-size:16px}
 </style>
 </head>
 <body>
-<header><img src="icon-192.png" alt="" class="logo" onerror="this.style.display='none'"><div style="flex:1;min-width:0"><h1 style="margin:0">Keshavv Products <span style="font-size:12px;opacity:.7;font-weight:400">· Kalesar Farms & DePal</span></h1><div id="hdrVerLine" style="font-size:11px;color:rgba(255,255,255,.55);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Update 18 · Created 6 Dec 2026 · Updated 17 Dec 2026</div></div><span class="ver">Update 19</span><button class="hdr-icon" onclick="stkOpen()" title="Stock" aria-label="Stock">📦</button><button class="hdr-icon" onclick="gSearchOpen()" title="Search" aria-label="Search">🔍</button><button class="hdr-icon" onclick="gCamOpen()" title="Camera" aria-label="Camera">📷</button><span class="sync" id="syncSt">Local</span><button class="btn sm sec" id="outBtn" style="display:none" onclick="logout()">Logout</button></header>
+<header><img src="icon-192.png" alt="" class="logo" onerror="this.style.display='none'"><div style="flex:1;min-width:0"><h1 style="margin:0">Keshavv Products <span style="font-size:12px;opacity:.7;font-weight:400">· Kalesar Farms & DePal</span></h1><div id="hdrVerLine" style="font-size:11px;color:rgba(255,255,255,.55);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Update 18 · Created 6 Dec 2026 · Updated 17 Dec 2026</div></div><span class="ver">Update 20</span><button class="hdr-icon" id="ebBell" onclick="ebAlertOpen()" title="Empty bottles alert" aria-label="Empty bottles alert" style="display:none;position:relative">⚠️<i id="ebBadge" class="eb-badge" style="display:none"></i></button><button class="hdr-icon" onclick="stkOpen()" title="Stock" aria-label="Stock">📦</button><button class="hdr-icon" onclick="gSearchOpen()" title="Search" aria-label="Search">🔍</button><button class="hdr-icon" onclick="gCamOpen()" title="Camera" aria-label="Camera">📷</button><span class="sync" id="syncSt">Local</span><button class="btn sm sec" id="outBtn" style="display:none" onclick="logout()">Logout</button></header>
 <div id="login" class="card" style="max-width:420px;margin:70px auto;text-align:center;padding:36px 28px;border-radius:20px;box-shadow:0 8px 40px rgba(26,86,219,.13)">
   <div style="width:72px;height:72px;background:linear-gradient(135deg,#1e3a8a,#2563eb);border-radius:18px;margin:0 auto 20px;display:flex;align-items:center;justify-content:center">
     <span style="font-size:36px">🫙</span>
@@ -480,7 +487,7 @@ nav button{padding:11px 13px;font-size:13.5px;min-height:44px}
 <nav id="nav"></nav>
 <main id="main"></main>
 <footer style="text-align:center;padding:18px 16px 28px;font-size:12px;color:#94a3b8;border-top:1px solid #e2e8f0;margin-top:8px">
-  Keshavv Products — Oil Business Manager &nbsp;·&nbsp; <b style="color:#1d4ed8">Update 19</b> &nbsp;·&nbsp; Dec 2026
+  Keshavv Products — Oil Business Manager &nbsp;·&nbsp; <b style="color:#1d4ed8">Update 20</b> &nbsp;·&nbsp; Dec 2026
 </footer>
 <div id="more" onclick="if(event.target===this)toggleMore(false)"></div>
 <nav id="bnav"></nav>
@@ -525,8 +532,8 @@ const MAIN_OWNER = "keshavvashwani@gmail.com"; // always has full access + Users
 const DEFAULT_USERS = {"deepanshumaingi@gmail.com":{name:"Deepanshu",role:"manager"},"pallavikatyal23@gmail.com":{name:"Pallavi",role:"manager"}};
 // Build & version info — updated by Claude each time a new version is generated
 const BUILD_INFO = {
-  ver: "19",                              // सीधा serial update number (पहले v2.10 था)
-  builtAt: "17 Dec 2026, 10:45 PM IST",   // जब Claude ने file बनाई
+  ver: "20",                              // सीधा serial update number (पहले v2.10 था)
+  builtAt: "17 Dec 2026, 11:05 PM IST",   // जब Claude ने file बनाई
   builtLabel: "बनाया",
   createdDate: "6 Dec 2026",             // पहली बार बनाई
   updatedAt: "17 Dec 2026"  // आखिरी update
@@ -640,7 +647,7 @@ let TABS=ALL_TABS;
 let tab='dash', tabArg=null;
 function go(t,arg){TABS=myTabs();if(!TABS.some(x=>x[0]===t))t=TABS[0][0];tab=t;tabArg=arg;render();window.scrollTo(0,0)}
 const ICON={users:'🔐',dash:'🏠',orders:'🧾',sale:'➕',counter:'🏪',bills:'📄',rcpt:'₹',parties:'👥',products:'🏷️',stock:'📦',ghani:'⚙️',exp:'💸',reports:'📊',books:'📒',settings:'⚙️'};
-function render(){TABS=myTabs();if(!TABS.some(x=>x[0]===tab)){tab=TABS[0][0];tabArg=null}document.getElementById('nav').innerHTML=TABS.map(([k,l])=>`<button class="${k===tab?'on':''}" onclick="go('${k}')">${l}</button>`).join('');
+function render(){try{ebBadge()}catch(e){}TABS=myTabs();if(!TABS.some(x=>x[0]===tab)){tab=TABS[0][0];tabArg=null}document.getElementById('nav').innerHTML=TABS.map(([k,l])=>`<button class="${k===tab?'on':''}" onclick="go('${k}')">${l}</button>`).join('');
  let B=[['dash','Home'],['orders','Orders'],['sale','Bill'],['ghani','Ghani'],['stock','Stock']].filter(b=>TABS.some(x=>x[0]===b[0]));if(B.length>4)B=B.filter(b=>b[0]!=='ghani');
  document.getElementById('bnav').innerHTML=B.map(([k,l])=>`<button class="${k===tab?'on':''}" onclick="${k==='sale'?'cart=null;':''}go('${k}')"><span>${ICON[k]}</span>${l}</button>`).join('')+`<button class="${B.some(b=>b[0]===tab)?'':'on'}" onclick="toggleMore()"><span>☰</span>More</button>`;
  document.getElementById('more').innerHTML=`<div class="mg"><div class="mg-handle"></div><div class="mg-title">All Sections</div><div class="mg-grid">${TABS.map(([k,l])=>`<button onclick="toggleMore(false);${k==='sale'?'cart=null;':''}go('${k}')"><span>${ICON[k]||'•'}</span>${l}</button>`).join('')}</div><div class="mg-divider"></div><div class="mg-title">Quick Actions</div><div class="mg-actions"><button class="mg-btn-backup" onclick="toggleMore(false);backupNow()"><span style="font-size:17px">💾</span>Backup</button><label class="mg-btn-restore"><span style="font-size:17px">📂</span>Restore<input type="file" accept=".json" style="display:none" onchange="toggleMore(false);restore(this)"></label><button class="mg-btn-refresh" onclick="toggleMore(false);refreshNow()"><span style="font-size:17px">🔄</span>Refresh</button><button class="mg-btn-settings" onclick="toggleMore(false);go('settings')"><span style="font-size:16px">⚙️</span> Settings</button></div></div>`;
@@ -1521,7 +1528,7 @@ V.stock=()=>{D.stock=D.stock||{start:today(),moves:[]};const st=stockNow();const
 /* ---------- QUICK MENU TILES (big square buttons) ---------- */
 function dashTiles(can,money,nPend){
  const T=[['sale','➕','New Bill',"cart=null;go('sale')"],['counter','🏪','Counter Sale',"go('counter')"],['orders','🧾','Orders',"go('orders')",nPend],['rcpt','₹','Payments',"go('rcpt')"],['parties','👥','Parties',"go('parties')"],['bills','📄','Bills',"go('bills')"],['ghani','⚙️','Ghani',"gh=null;go('ghani')"],['stock','📦','Stock entry',"go('stock')"],['products','🏷️','Products',"go('products')"],['exp','💸','Expenses',"go('exp')"],['books','📒','Day Book',"bkTab='day';go('books')"],['reports','📊','Reports',"go('reports')"]].filter(x=>can(x[0]));
- const A=[['🫙','Empty / Filled stock','stkOpen()'],['🔍','Search','gSearchOpen()'],['📷','Photo entry','gCamOpen()']];
+ const A=[['🫙','Empty / Filled stock','stkOpen()'],['⚠️','Empty bottles alert','ebAlertOpen()'],['🔍','Search','gSearchOpen()'],['📷','Photo entry','gCamOpen()']];
  if(money)A.push(['🛒','Amazon','openAmazon()']);
  const col=i=>'tc'+(i%8);
  return `<div class="tiles-h">Quick menu</div><div class="tiles">${A.map((a,i)=>`<button class="tile tcs${i%4}" onclick="${a[2]}"><span class="ti">${a[0]}</span><b>${a[1]}</b></button>`).join('')}${T.map((x,i)=>`<button class="tile ${col(i)}" onclick="${x[3]}"><span class="ti">${x[1]}</span><b>${x[2]}</b>${x[4]?`<em>${x[4]}</em>`:''}</button>`).join('')}</div>`}
@@ -1602,6 +1609,24 @@ function ebCountSave(){const z=bSizes(),d0=today();if(!D.stock.ebFrom||d0<D.stoc
  D.stock.moves.push({id:uid(),date:d0,type:'Empty count',note:'Physical count – all sizes',lines});save();ebCountClose();toast('Empty bottles saved');render()}
 
 /* ---------- QUICK STOCK SHEET (everyone) ---------- */
+/* ---------- EMPTY BOTTLES: running-low alert ---------- */
+function ebMinOf(z){const m=(D.stock&&D.stock.ebMin)||{};return m[z]!=null?+m[z]:(z==='5 LTR'?3:20)}
+function ebInfo(){if(!ebOn())return [];const st=stockNow(),S=D.stock,t=today();
+ const d0=Math.max(new Date(S.ebFrom).getTime(),Date.now()-14*86400000);const days=Math.max(1,Math.min(14,Math.round((new Date(t).getTime()-d0)/86400000)+1));
+ const lo=new Date(d0-new Date(d0).getTimezoneOffset()*60000).toISOString().slice(0,10);const use={};
+ (S.moves||[]).forEach(v=>{if(v.date<S.ebFrom||v.date<lo||(v.type!=='Packing'&&v.type!=='Ghani'))return;v.lines.forEach(l=>{if(l.qty>0&&l.key.indexOf('pk:')===0){const z=bSize(D.products.find(x=>x.id===l.key.slice(3)));if(z)use[z]=(use[z]||0)+l.qty}})});
+ return bSizes().map(z=>{const n=st['eb:'+z]||0,min=ebMinOf(z),per=(use[z]||0)/days,left=per>0?n/per:null;
+  const status=n<=0?'out':(n<=min||(left!=null&&left<=3))?'low':'ok';return {z,n,min,per,left,status}})}
+function ebBadge(){const b=document.getElementById('ebBell'),c=document.getElementById('ebBadge');if(!b)return;const on=ebOn()&&typeof ME!=='undefined'&&ME;b.style.display=on?'flex':'none';if(!on)return;
+ let k=0;try{k=ebInfo().filter(x=>x.status!=='ok').length}catch(e){}c.textContent=k;c.style.display=k?'flex':'none'}
+function ebAlertOpen(){let b=document.getElementById('ebAlBox');if(!b){b=document.createElement('div');b.id='ebAlBox';b.onclick=e=>{if(e.target===b)ebAlertClose()};document.body.appendChild(b)}
+ const I=ebInfo(),bad=I.filter(x=>x.status!=='ok');const ro=ME&&ME.role==='viewer';
+ const head=!I.length?'<div class="sk-note">Empty bottle count is not set yet. Stock → ✏️ Count all sizes at once.</div>':bad.length?`<div style="background:#fef2f2;border:1px solid #fecaca;border-radius:12px;padding:10px;color:#991b1b;font-weight:600">⚠️ Order empty bottles: ${bad.map(x=>esc(x.z)+(x.n<=0?' (finished)':' ('+x.n+' left'+(x.left!=null?', ~'+Math.max(0,Math.floor(x.left))+' days':'')+')')).join(', ')}</div>`:'<div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:10px;color:#166534;font-weight:600">✔ All empty bottle sizes are fine.</div>';
+ const rows=I.map((x,i)=>`<div class="al-r ${x.status}"><div style="flex:1"><b>${esc(x.z)}</b> — ${x.n} left<br><small class="muted">${x.per>0?'Use ~'+(Math.round(x.per*10)/10)+'/day'+(x.left!=null?' · lasts ~'+Math.max(0,Math.floor(x.left))+' days':''):'No recent use'}</small></div><div style="text-align:right"><small class="muted">Alert at</small><br><input id="alm_${i}" type="number" inputmode="numeric" min="0" value="${x.min}" ${ro?'disabled':''}></div></div>`).join('');
+ b.innerHTML=`<div class="sk-card"><div class="al-h"><b>⚠️ Empty bottles — running low</b><button onclick="ebAlertClose()">✕</button></div>${head}${rows}<div class="muted" style="font-size:12px;margin:6px 0">Alert shows when the count reaches the "Alert at" number, or when the stock will last 3 days or less.</div>${I.length&&!ro?'<button class="btn" style="width:100%" onclick="ebAlertSave()">Save alert numbers</button>':''}</div>`;
+ b.style.display='flex';modalOpen()}
+function ebAlertSave(){const I=ebInfo();D.stock.ebMin=D.stock.ebMin||{};I.forEach((x,i)=>{const v=parseFloat(document.getElementById('alm_'+i).value);if(v>=0)D.stock.ebMin[x.z]=v});save();toast('Alert numbers saved');ebAlertOpen();ebBadge()}
+function ebAlertClose(){const b=document.getElementById('ebAlBox');if(b)b.style.display='none';modalClose()}
 function stkOpen(){let b=document.getElementById('stkBox');if(!b){b=document.createElement('div');b.id='stkBox';b.onclick=e=>{if(e.target===b)stkClose()};document.body.appendChild(b)}
  const st=stockNow(),oils=D.oils||[];const low=n=>n<=0?'out':n<10?'low':'ok';
  const sizes=bSizes();
