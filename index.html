@@ -467,10 +467,17 @@ nav button{padding:11px 13px;font-size:13.5px;min-height:44px}
 .al-r.low{border-color:#f59e0b;background:#fffbeb}.al-r.out{border-color:#dc2626;background:#fef2f2}
 .al-r input{width:64px;padding:6px;border-radius:8px;border:1px solid #cbd5e1;font-size:15px;text-align:right}
 .al-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:18px}.al-h button{border:0;background:#eee;border-radius:50%;width:34px;height:34px;font-size:16px}
+#siBox{display:none;position:fixed;inset:0;z-index:85;background:rgba(28,25,23,.6);align-items:center;justify-content:center;padding:14px;backdrop-filter:blur(3px)}
+#siBox .sk-card{background:#fffdf8;border-radius:22px;max-width:520px;width:100%;max-height:90vh;overflow-y:auto;padding:16px;box-shadow:0 24px 70px rgba(0,0,0,.4)}
+.si-p{display:flex;gap:10px;align-items:center;padding:8px;border-radius:12px;background:#f8fafc;margin:6px 0;border:1px solid #e2e8f0}
+.si-p img{width:54px;height:72px;object-fit:cover;border-radius:8px;flex-shrink:0;border:1px solid #cbd5e1}
+.si-p select{flex:1;padding:8px;border-radius:8px;border:1px solid #cbd5e1;font-size:14px}
+.si-b{border-radius:12px;padding:10px 12px;margin:8px 0;background:#f0fdf4;border-left:5px solid #16a34a}
+.si-b.w{background:#fffbeb;border-color:#f59e0b}.si-b.g{background:#f1f5f9;border-color:#94a3b8}
 </style>
 </head>
 <body>
-<header><img src="icon-192.png" alt="" class="logo" onerror="this.style.display='none'"><div style="flex:1;min-width:0"><h1 style="margin:0">Keshavv Products <span style="font-size:12px;opacity:.7;font-weight:400">· Kalesar Farms & DePal</span></h1><div id="hdrVerLine" style="font-size:11px;color:rgba(255,255,255,.55);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Update 18 · Created 6 Dec 2026 · Updated 17 Dec 2026</div></div><span class="ver">Update 20</span><button class="hdr-icon" id="ebBell" onclick="ebAlertOpen()" title="Empty bottles alert" aria-label="Empty bottles alert" style="display:none;position:relative">⚠️<i id="ebBadge" class="eb-badge" style="display:none"></i></button><button class="hdr-icon" onclick="stkOpen()" title="Stock" aria-label="Stock">📦</button><button class="hdr-icon" onclick="gSearchOpen()" title="Search" aria-label="Search">🔍</button><button class="hdr-icon" onclick="gCamOpen()" title="Camera" aria-label="Camera">📷</button><span class="sync" id="syncSt">Local</span><button class="btn sm sec" id="outBtn" style="display:none" onclick="logout()">Logout</button></header>
+<header><img src="icon-192.png" alt="" class="logo" onerror="this.style.display='none'"><div style="flex:1;min-width:0"><h1 style="margin:0">Keshavv Products <span style="font-size:12px;opacity:.7;font-weight:400">· Kalesar Farms & DePal</span></h1><div id="hdrVerLine" style="font-size:11px;color:rgba(255,255,255,.55);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Update 18 · Created 6 Dec 2026 · Updated 17 Dec 2026</div></div><span class="ver">Update 21</span><button class="hdr-icon" id="ebBell" onclick="ebAlertOpen()" title="Empty bottles alert" aria-label="Empty bottles alert" style="display:none;position:relative">⚠️<i id="ebBadge" class="eb-badge" style="display:none"></i></button><button class="hdr-icon" onclick="stkOpen()" title="Stock" aria-label="Stock">📦</button><button class="hdr-icon" onclick="gSearchOpen()" title="Search" aria-label="Search">🔍</button><button class="hdr-icon" onclick="gCamOpen()" title="Camera" aria-label="Camera">📷</button><span class="sync" id="syncSt">Local</span><button class="btn sm sec" id="outBtn" style="display:none" onclick="logout()">Logout</button></header>
 <div id="login" class="card" style="max-width:420px;margin:70px auto;text-align:center;padding:36px 28px;border-radius:20px;box-shadow:0 8px 40px rgba(26,86,219,.13)">
   <div style="width:72px;height:72px;background:linear-gradient(135deg,#1e3a8a,#2563eb);border-radius:18px;margin:0 auto 20px;display:flex;align-items:center;justify-content:center">
     <span style="font-size:36px">🫙</span>
@@ -487,7 +494,7 @@ nav button{padding:11px 13px;font-size:13.5px;min-height:44px}
 <nav id="nav"></nav>
 <main id="main"></main>
 <footer style="text-align:center;padding:18px 16px 28px;font-size:12px;color:#94a3b8;border-top:1px solid #e2e8f0;margin-top:8px">
-  Keshavv Products — Oil Business Manager &nbsp;·&nbsp; <b style="color:#1d4ed8">Update 20</b> &nbsp;·&nbsp; Dec 2026
+  Keshavv Products — Oil Business Manager &nbsp;·&nbsp; <b style="color:#1d4ed8">Update 21</b> &nbsp;·&nbsp; Dec 2026
 </footer>
 <div id="more" onclick="if(event.target===this)toggleMore(false)"></div>
 <nav id="bnav"></nav>
@@ -532,8 +539,8 @@ const MAIN_OWNER = "keshavvashwani@gmail.com"; // always has full access + Users
 const DEFAULT_USERS = {"deepanshumaingi@gmail.com":{name:"Deepanshu",role:"manager"},"pallavikatyal23@gmail.com":{name:"Pallavi",role:"manager"}};
 // Build & version info — updated by Claude each time a new version is generated
 const BUILD_INFO = {
-  ver: "20",                              // सीधा serial update number (पहले v2.10 था)
-  builtAt: "17 Dec 2026, 11:05 PM IST",   // जब Claude ने file बनाई
+  ver: "21",                              // सीधा serial update number (पहले v2.10 था)
+  builtAt: "18 Dec 2026, 5:30 PM IST",   // जब Claude ने file बनाई
   builtLabel: "बनाया",
   createdDate: "6 Dec 2026",             // पहली बार बनाई
   updatedAt: "17 Dec 2026"  // आखिरी update
@@ -1155,6 +1162,7 @@ function crgView(){crgStatus();const SL={ok:'✔ New',same:'= Exists',diff:'≠ 
   <div class="row"><div><label>Money</label><select onchange="crg.entries[${i}].pay=this.value;render()">${PO.map(([k,l])=>`<option value="${k}" ${e.pay===k?'selected':''}>${l}</option>`).join('')}</select>${e.pay==='CREDIT'&&e.partyId==='counter'?'<div class="muted" style="color:#b5523b;font-size:12px">Udhaar: choose the customer in "Sold to"</div>':''}</div><div><label>Customer name</label><input value="${esc(e.cname)}" onchange="crg.entries[${i}].cname=this.value"></div><div><label>Phone</label><input type="tel" inputmode="tel" value="${esc(e.cphone)}" onchange="crg.entries[${i}].cphone=this.value"></div></div></div>`;
  const can=myTabs().some(x=>x[0]==='rcpt');const on=crg.entries.filter(e=>e.on);
  return `<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><h2 style="margin:0">📒 Register entries — check and save</h2><span style="display:flex;gap:6px"><button class="btn sec" onclick="crgPhoto()">📷 Add more pages</button><button class="btn sec" onclick="calcOpen()">🧮</button></span></div>
+ ${crg.noStock&&pkCountDate()?`<div class="al amber">Stock was already counted on ${dmy(pkCountDate())}. Sales dated on or before that day will <b>not</b> reduce filled bottles again. <span class="link" onclick="crg.noStock=false;render()">Turn off</span></div>`:''}
  <p class="muted">${crg.entries.length} entr${crg.entries.length===1?'y':'ies'} read from the register. <b>✔ New</b> = not in app · <b>= Exists</b> = already saved (unticked) · <b>≠ Different</b> = something similar is saved. Each entry becomes its own counter bill. Rate includes GST.</p>
  ${crg.unread.length?`<div class="al amber">Could not read: <b>${crg.unread.map(esc).join(', ')}</b> — enter by hand.</div>`:''}</div>
  ${crg.entries.map(card).join('')}
@@ -1169,7 +1177,7 @@ function crgSave(){if(!crg)return;const sel=crg.entries.filter(e=>e.on);if(!sel.
   const total=r2(its.reduce((a,x)=>a+x.qty*x.rate,0));const who=[e.cname,e.cphone].filter(Boolean).join(' · ');
   const nt=[e.note,who].filter(Boolean).join(' · ')||(e.partyId==='counter'?'Counter sale':'From register');
   const s={id:uid(),at:Date.now()+made.length,no:nextNo(e.date),date:e.date,partyId:e.partyId,items:its,total,note:nt,imported:false,src:'register'};
-  if(e.partyId!=='counter')s.igst=partySC(party(e.partyId))!==firmSC();D.sales.push(s);
+  if(e.partyId!=='counter')s.igst=partySC(party(e.partyId))!==firmSC();if(crg.noStock&&pkCountDate()&&e.date<=pkCountDate())s.noStock=true;D.sales.push(s);
   if(e.pay!=='CREDIT')D.receipts.push({id:uid(),date:e.date,partyId:e.partyId,amount:total,type:'Payment',mode:e.pay==='UPI'?'UPI':'Cash-'+e.pay,note:(e.partyId==='counter'?'Counter sale ':'Bill ')+s.no});
   made.push(s.no)});
  crg.entries=crg.entries.filter(e=>!e.on);if(!crg.entries.length&&!crg.pays.length)crg=null;cs=null;
@@ -1495,7 +1503,7 @@ function printPL(k,brand){const sizes=['100 ML','200 ML','250 ML','500 ML Jar','
 
 /* ---------- STOCK ---------- */
 function stockNow(upto){const S=D.stock||{moves:[]};const m={};(S.moves||[]).forEach(v=>{if(upto&&v.date>upto)return;v.lines.forEach(l=>m[l.key]=Math.round(((m[l.key]||0)+l.qty)*1000)/1000)});
- D.sales.forEach(s=>{if(S.start&&s.date<S.start)return;if(upto&&s.date>upto)return;s.items.forEach(it=>{if(it.pid){const k='pk:'+it.pid;m[k]=r2((m[k]||0)-it.qty)}})});
+ D.sales.forEach(s=>{if(s.noStock)return;if(S.start&&s.date<S.start)return;if(upto&&s.date>upto)return;s.items.forEach(it=>{if(it.pid){const k='pk:'+it.pid;m[k]=r2((m[k]||0)-it.qty)}})});
  if(S.ebFrom){(S.moves||[]).forEach(v=>{if(v.date<S.ebFrom||(upto&&v.date>upto)||(v.type!=='Packing'&&v.type!=='Ghani'))return;v.lines.forEach(l=>{if(l.qty>0&&l.key.indexOf('pk:')===0){const z=bSize(D.products.find(x=>x.id===l.key.slice(3)));if(z){const k='eb:'+z;m[k]=r2((m[k]||0)-l.qty)}}})})}
  return m}
 function bSize(p){return p&&sizeL(p)>0?String(p.size).trim():''}
@@ -1528,7 +1536,7 @@ V.stock=()=>{D.stock=D.stock||{start:today(),moves:[]};const st=stockNow();const
 /* ---------- QUICK MENU TILES (big square buttons) ---------- */
 function dashTiles(can,money,nPend){
  const T=[['sale','➕','New Bill',"cart=null;go('sale')"],['counter','🏪','Counter Sale',"go('counter')"],['orders','🧾','Orders',"go('orders')",nPend],['rcpt','₹','Payments',"go('rcpt')"],['parties','👥','Parties',"go('parties')"],['bills','📄','Bills',"go('bills')"],['ghani','⚙️','Ghani',"gh=null;go('ghani')"],['stock','📦','Stock entry',"go('stock')"],['products','🏷️','Products',"go('products')"],['exp','💸','Expenses',"go('exp')"],['books','📒','Day Book',"bkTab='day';go('books')"],['reports','📊','Reports',"go('reports')"]].filter(x=>can(x[0]));
- const A=[['🫙','Empty / Filled stock','stkOpen()'],['⚠️','Empty bottles alert','ebAlertOpen()'],['🔍','Search','gSearchOpen()'],['📷','Photo entry','gCamOpen()']];
+ const A=[['📥','Smart import','siPhoto()'],['🫙','Empty / Filled stock','stkOpen()'],['⚠️','Empty bottles alert','ebAlertOpen()'],['🔍','Search','gSearchOpen()'],['📷','Photo entry','gCamOpen()']];
  if(money)A.push(['🛒','Amazon','openAmazon()']);
  const col=i=>'tc'+(i%8);
  return `<div class="tiles-h">Quick menu</div><div class="tiles">${A.map((a,i)=>`<button class="tile tcs${i%4}" onclick="${a[2]}"><span class="ti">${a[0]}</span><b>${a[1]}</b></button>`).join('')}${T.map((x,i)=>`<button class="tile ${col(i)}" onclick="${x[3]}"><span class="ti">${x[1]}</span><b>${x[2]}</b>${x[4]?`<em>${x[4]}</em>`:''}</button>`).join('')}</div>`}
@@ -1708,6 +1716,64 @@ function ghMove(date,R,P,note,id){const acc={};const add=(k,q)=>{acc[k]=Math.rou
  P.forEach(x=>{const p=D.products.find(y=>y.id===x.pid);add('pk:'+x.pid,x.qty);const kg=ghPackKg(x);if(kg&&p&&p.oil)add('oil:'+p.oil,-kg)});
  const lines=Object.entries(acc).filter(([k,q])=>q).map(([key,qty])=>({key,qty}));
  return {id:id||uid(),date,type:'Ghani',note:note||'',lines,gh:{rows:R,pack:P}}}
+/* ---------- SMART PHOTO IMPORT (Update 21) ----------
+   Pick many photos at once. The app suggests the type of each page, you check it,
+   then every page is read with the proper reader (counter register / ghani register / stock sheet).
+   Nothing is saved until you press Save. Existing entries are marked "= Exists" and left unticked. */
+var _si=null;
+function pkCountDate(){return ((D.stock&&D.stock.moves)||[]).filter(m=>m.type==='Adjust'&&/Physical count of filled/.test(m.note||'')).map(m=>m.date).sort().pop()||''}
+function siPrompt(){return `Look at this photo of a handwritten page from an Indian oil business (Hindi/English). Decide what kind of page it is:
+"counter" = SALES REGISTER: customers, bottles sold with prices, phone numbers, who got the money (लता / मैम / सर), dates per entry.
+"ghani" = GHANI / PRODUCTION LOG: oil heading (सरसो, मूंगफली, तिल...), बाल्टी का वजन (bucket weight), माल किलो (raw material kg), तेल निकला (oil weight), dates.
+"stock" = STOCK SHEET: a list of packed/filled bottles with counts, and/or EMPTY BOTTLES / खाली बोतलें counts, or loose oil quantities.
+"other" = anything else (bill, ledger, unreadable).
+Return JSON only: {"type":"counter|ghani|stock|other"}`}
+var SI_T={counter:'📋 Counter sale register',ghani:'⚙️ Ghani register',stock:'📦 Stock count sheet',skip:'⏭ Skip this photo'};
+function siPhoto(){if(!FIREBASE_CONFIG.apiKey&&!oaiKey())return alert('Photo reading works on the live app only.');
+ let inp=document.getElementById('siFile');if(!inp){inp=document.createElement('input');inp.type='file';inp.accept='image/*';inp.multiple=true;inp.id='siFile';inp.style.display='none';document.body.appendChild(inp)}
+ inp.onchange=()=>siClassify(inp);inp.value='';inp.click()}
+async function siClassify(inp){const fs=[...(inp.files||[])];if(!fs.length)return;_si={pages:[],stage:'check'};let bad=0;
+ for(let k=0;k<fs.length;k++){busyMsg(`Looking at photo ${k+1} of ${fs.length}…`);
+  try{const b64=await imgToB64(fs[k]);let t='counter';try{const o=await aiRead([{text:siPrompt()},{inlineData:{mimeType:'image/jpeg',data:b64}}]);t=['counter','ghani','stock'].includes(o.type)?o.type:'skip'}catch(e){bad++;t='counter'}
+   _si.pages.push({b64,type:t})}catch(e){bad++}}
+ busyMsg('');if(!_si.pages.length){_si=null;return alert('Could not open the photos.')}
+ if(bad)alert(bad+' photo(s) could not be recognised automatically — please choose their type yourself.');siShow()}
+function siBox(){let b=document.getElementById('siBox');if(!b){b=document.createElement('div');b.id='siBox';b.onclick=e=>{if(e.target===b)siClose()};document.body.appendChild(b)}return b}
+function siClose(){const b=document.getElementById('siBox');if(b)b.style.display='none';modalClose()}
+function siShow(){const b=siBox();const P=_si.pages;
+ b.innerHTML=`<div class="sk-card"><div class="al-h"><b>📥 Smart Photo Import</b><button onclick="siClose()">✕</button></div>
+ <p class="muted" style="margin:0 0 8px">${P.length} photo${P.length>1?'s':''}. Check the type of every page — change it if the app guessed wrong. Nothing is saved yet.</p>
+ ${P.map((p,i)=>`<div class="si-p"><img src="data:image/jpeg;base64,${p.b64}" alt=""><select onchange="_si.pages[${i}].type=this.value">${Object.entries(SI_T).map(([k,l])=>`<option value="${k}" ${k===p.type?'selected':''}>${l}</option>`).join('')}</select></div>`).join('')}
+ <div class="acts" style="margin-top:10px"><button class="btn" style="flex:1" onclick="siReadAll()">Read all pages</button><button class="btn sec" onclick="siPhoto()">＋ Other photos</button></div></div>`;
+ b.style.display='flex';modalOpen()}
+async function siReadAll(){const P=_si.pages.filter(p=>p.type!=='skip');if(!P.length)return toast('Nothing to read');siClose();
+ crg=null;grg=null;_si.stock=null;let bad=0,err='',k=0;
+ for(const p of P){k++;const lbl={counter:'counter register',ghani:'ghani register',stock:'stock sheet'}[p.type];busyMsg(`Reading page ${k} of ${P.length} (${lbl})… about 15 seconds each`);
+  try{const pr=p.type==='counter'?crgPrompt():p.type==='ghani'?grgPrompt():skPrompt();const out=await aiRead([{text:pr},{inlineData:{mimeType:'image/jpeg',data:p.b64}}]);
+   if(p.type==='counter')crgApply(out);else if(p.type==='ghani')grgApply(out);else _si.stock=out}catch(e){bad++;err=String(e&&e.message||e).slice(0,120)}}
+ busyMsg('');if(crg&&!crg.entries.length&&!crg.pays.length)crg=null;if(grg&&!grg.runs.length&&!grg.pack.length)grg=null;
+ if(bad)alert(`${bad} page(s) could not be read${err?' ('+err+')':''}. The others are ready.`);
+ if(crg&&pkCountDate())crg.noStock=true;_si.stage='sum';siSummary()}
+function siSummary(){const b=siBox();let h='';const cd=pkCountDate();
+ if(crg){crgStatus();const E=crg.entries,n={ok:0,same:0,diff:0};E.forEach(e=>n[e.st]++);const early=cd&&E.some(e=>e.on&&e.date<=cd);
+  h+=`<div class="si-b ${n.diff?'w':''}"><b>📋 Counter sales — ${E.length} entr${E.length===1?'y':'ies'}</b><br><span class="muted">✔ New ${n.ok} · = Already in app ${n.same} · ≠ Similar exists ${n.diff}${crg.pays.length?' · ₹ '+crg.pays.length+' payment note(s)':''}</span>${crg.unread.length?`<br><span style="color:#b45309">Could not read: ${crg.unread.slice(0,4).map(esc).join(', ')}</span>`:''}
+  ${early?`<label style="display:flex;gap:8px;align-items:flex-start;margin-top:8px;font-weight:400"><input type="checkbox" style="width:auto;margin-top:3px" ${crg.noStock?'checked':''} onchange="crg.noStock=this.checked"><span>Stock was already counted on <b>${dmy(cd)}</b> — don't reduce filled bottles again for sales on or before that day</span></label>`:''}
+  <div class="acts" style="margin-top:8px"><button class="btn sm sec" onclick="siClose();cs=null;go('counter')">Review entries</button></div></div>`}
+ if(grg){grgStatus();const R=grg.runs,n={ok:0,same:0,diff:0};R.forEach(r=>n[r.st]++);const warn=R.filter(r=>r.on&&grgWarn(r)).length;
+  h+=`<div class="si-b ${n.diff||warn?'w':''}"><b>⚙️ Ghani — ${R.length} run${R.length===1?'':'s'}${grg.pack.length?' + '+grg.pack.length+' packing line(s)':''}</b><br><span class="muted">✔ New ${n.ok} · = Already in app ${n.same} · ≠ Similar exists ${n.diff}${warn?' · ⚠ '+warn+' need checking':''}</span>${grg.unread.length?`<br><span style="color:#b45309">Could not read: ${grg.unread.slice(0,4).map(esc).join(', ')}</span>`:''}
+  <div class="acts" style="margin-top:8px"><button class="btn sm sec" onclick="siClose();gh=null;go('ghani')">Review ghani</button></div></div>`}
+ if(_si&&_si.stock){h+=`<div class="si-b"><b>📦 Stock count sheet</b><br><span class="muted">Check each number before it changes your stock.</span><div class="acts" style="margin-top:8px"><button class="btn sm sec" onclick="siClose();skShow(_si.stock)">Check stock count</button></div></div>`}
+ if(!h)h='<div class="si-b g">Nothing could be read from these photos. Try clearer photos, or change the page types.</div>';
+ const can=!!(crg||grg);
+ b.innerHTML=`<div class="sk-card"><div class="al-h"><b>📥 Import summary</b><button onclick="siClose()">✕</button></div>${h}
+ ${_si&&_si.done?`<div class="si-b">${_si.done}</div>`:''}
+ <div class="muted" style="font-size:12px;margin:6px 0">"Save all new" saves only the ticked entries (existing ones stay unticked). If anything is incomplete, it stays unsaved — use Review.</div>
+ <div class="acts">${can?'<button class="btn" style="flex:1" onclick="siSaveAll()">✅ Save all new</button>':''}<button class="btn sec" onclick="siClose()">Close</button></div></div>`;
+ b.style.display='flex';modalOpen()}
+function siSaveAll(){const msg=[];
+ if(crg){const before=crg.entries.filter(e=>e.on).length;if(before){crgSave();const after=crg?crg.entries.filter(e=>e.on).length:0;if(before-after>0)msg.push(`📋 ${before-after} counter bill(s) saved`);if(after)msg.push(`⚠ ${after} counter entr${after===1?'y needs':'ies need'} checking — tap Review entries`)}}
+ if(grg){const before=grg.runs.filter(r=>r.on).length+grg.pack.filter(p=>p.on).length;if(before){grgSave();const after=grg?grg.runs.filter(r=>r.on).length+grg.pack.filter(p=>p.on).length:0;if(before-after>0)msg.push(`⚙️ ${before-after} ghani line(s) saved`);if(after)msg.push(`⚠ ${after} ghani line(s) need checking — tap Review ghani`)}}
+ if(!msg.length)msg.push('Nothing ticked to save.');_si=_si||{};_si.done=msg.join('<br>');siSummary()}
 function ghPhoto(){if(!FIREBASE_CONFIG.apiKey)return alert('Photo reading works on the live app only.');let inp=document.getElementById('ghFile');
  if(!inp){inp=document.createElement('input');inp.type='file';inp.accept='image/*';inp.setAttribute('capture','environment');inp.id='ghFile';inp.style.display='none';inp.onchange=()=>ghRead(inp);document.body.appendChild(inp)}inp.value='';inp.click()}
 function ghPrompt(){return `You read a photo of a HANDWRITTEN DAILY PRODUCTION REPORT from an Indian wood-pressed (kachi ghani) oil mill. Writing may be Hindi, English or Hinglish.
@@ -2668,6 +2734,7 @@ function gCamReviewClose(){
 <div id="gCam" onclick="if(event.target===this)gCamClose()">
   <div id="gCamBox">
     <h3>📷 Photo से Entry</h3>
+    <button class="btn" style="width:100%;margin-bottom:10px" onclick="gCamClose();siPhoto()">📥 Smart import — many photos at once</button>
     <p>क्या है इस photo में? चुनें।</p>
     <div class="gcam-opts">
       <div class="gcam-opt" onclick="gCamPick('bill')">
