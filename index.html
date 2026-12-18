@@ -487,10 +487,14 @@ nav button{padding:11px 13px;font-size:13.5px;min-height:44px}
 .sk-card.wide{max-width:1040px!important}
 #skBox .sbs-p{top:0}
 @media(min-width:860px){.sbs:not(.off){display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:14px;align-items:start}.sbs-p{top:100px;margin:0}.sbs-i{max-height:calc(100vh - 250px)}#skBox .sbs-p{top:0}#skBox .sbs-i{max-height:62vh}}
+
+/* Update 26: quick edit in Stock now */
+.stk-v{display:flex;align-items:center;gap:8px}.stk-v input{width:96px;margin:0;text-align:right;font-weight:800;font-size:17px;padding:6px 8px}
+.stk-ed{border:0;background:rgba(0,0,0,.07);border-radius:9px;width:36px;height:36px;font-size:16px;font-weight:800;padding:0;cursor:pointer}.stk-ok{background:#166534;color:#fff}
 </style>
 </head>
 <body>
-<header><img src="icon-192.png" alt="" class="logo" onerror="this.style.display='none'"><div style="flex:1;min-width:0"><h1 style="margin:0">Keshavv Products <span style="font-size:12px;opacity:.7;font-weight:400">· Kalesar Farms & DePal</span></h1><div id="hdrVerLine" style="font-size:11px;color:rgba(255,255,255,.55);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Update 18 · Created 6 Dec 2026 · Updated 17 Dec 2026</div></div><span class="ver">Update 25</span><button class="hdr-icon" id="ebBell" onclick="ebAlertOpen()" title="Empty bottles alert" aria-label="Empty bottles alert" style="display:none;position:relative">⚠️<i id="ebBadge" class="eb-badge" style="display:none"></i></button><button class="hdr-icon" id="rfBtn" onclick="hdrRefresh(this)" title="Refresh" aria-label="Refresh">🔄</button><button class="hdr-icon" onclick="stkOpen()" title="Stock" aria-label="Stock">📦</button><button class="hdr-icon" onclick="gSearchOpen()" title="Search" aria-label="Search">🔍</button><button class="hdr-icon" onclick="gCamOpen()" title="Camera" aria-label="Camera">📷</button><span class="sync" id="syncSt">Local</span><button class="btn sm sec" id="outBtn" style="display:none" onclick="logout()">Logout</button></header>
+<header><img src="icon-192.png" alt="" class="logo" onerror="this.style.display='none'"><div style="flex:1;min-width:0"><h1 style="margin:0">Keshavv Products <span style="font-size:12px;opacity:.7;font-weight:400">· Kalesar Farms & DePal</span></h1><div id="hdrVerLine" style="font-size:11px;color:rgba(255,255,255,.55);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Update 18 · Created 6 Dec 2026 · Updated 17 Dec 2026</div></div><span class="ver">Update 26</span><button class="hdr-icon" id="ebBell" onclick="ebAlertOpen()" title="Empty bottles alert" aria-label="Empty bottles alert" style="display:none;position:relative">⚠️<i id="ebBadge" class="eb-badge" style="display:none"></i></button><button class="hdr-icon" id="rfBtn" onclick="hdrRefresh(this)" title="Refresh" aria-label="Refresh">🔄</button><button class="hdr-icon" onclick="stkOpen()" title="Stock" aria-label="Stock">📦</button><button class="hdr-icon" onclick="gSearchOpen()" title="Search" aria-label="Search">🔍</button><button class="hdr-icon" onclick="gCamOpen()" title="Camera" aria-label="Camera">📷</button><span class="sync" id="syncSt">Local</span><button class="btn sm sec" id="outBtn" style="display:none" onclick="logout()">Logout</button></header>
 <div id="login" class="card" style="max-width:420px;margin:70px auto;text-align:center;padding:36px 28px;border-radius:20px;box-shadow:0 8px 40px rgba(26,86,219,.13)">
   <div style="width:72px;height:72px;background:linear-gradient(135deg,#1e3a8a,#2563eb);border-radius:18px;margin:0 auto 20px;display:flex;align-items:center;justify-content:center">
     <span style="font-size:36px">🫙</span>
@@ -507,7 +511,7 @@ nav button{padding:11px 13px;font-size:13.5px;min-height:44px}
 <nav id="nav"></nav>
 <main id="main"></main>
 <footer style="text-align:center;padding:18px 16px 28px;font-size:12px;color:#94a3b8;border-top:1px solid #e2e8f0;margin-top:8px">
-  Keshavv Products — Oil Business Manager &nbsp;·&nbsp; <b style="color:#1d4ed8">Update 25</b> &nbsp;·&nbsp; Dec 2026
+  Keshavv Products — Oil Business Manager &nbsp;·&nbsp; <b style="color:#1d4ed8">Update 26</b> &nbsp;·&nbsp; Dec 2026
 </footer>
 <div id="more" onclick="if(event.target===this)toggleMore(false)"></div>
 <nav id="bnav"></nav>
@@ -552,8 +556,8 @@ const MAIN_OWNER = "keshavvashwani@gmail.com"; // always has full access + Users
 const DEFAULT_USERS = {"deepanshumaingi@gmail.com":{name:"Deepanshu",role:"manager"},"pallavikatyal23@gmail.com":{name:"Pallavi",role:"manager"}};
 // Build & version info — updated by Claude each time a new version is generated
 const BUILD_INFO = {
-  ver: "25",                              // सीधा serial update number (पहले v2.10 था)
-  builtAt: "18 Dec 2026, 5:10 PM IST",   // जब Claude ने file बनाई
+  ver: "26",                              // सीधा serial update number (पहले v2.10 था)
+  builtAt: "18 Dec 2026, 5:40 PM IST",   // जब Claude ने file बनाई
   builtLabel: "बनाया",
   createdDate: "6 Dec 2026",             // पहली बार बनाई
   updatedAt: "17 Dec 2026"  // आखिरी update
@@ -1676,15 +1680,23 @@ function ebAlertClose(){const b=document.getElementById('ebAlBox');if(b)b.style.
 function stkOpen(){let b=document.getElementById('stkBox');if(!b){b=document.createElement('div');b.id='stkBox';b.onclick=e=>{if(e.target===b)stkClose()};document.body.appendChild(b)}
  const st=stockNow(),oils=D.oils||[];const low=n=>n<=0?'out':n<10?'low':'ok';
  const sizes=bSizes();
- const ebRows=ebOn()?sizes.map(z=>{const n=st['eb:'+z]||0;return `<div class="sk-r ${low(n)}"><span>${esc(z)}</span><b>${n}</b></div>`}).join(''):'<div class="sk-note">Empty bottle count not set yet. Ask the owner to add it in Stock → Empty count.</div>';
- const filled=oils.map(o=>{const ps=D.products.filter(p=>p.oil===o&&sizeL(p)>0&&(st['pk:'+p.id]||0)!==0);if(!ps.length)return '';return `<div class="sk-oil">${esc(o)}</div>`+ps.map(p=>{const n=st['pk:'+p.id]||0;return `<div class="sk-r ${low(n)}"><span>${esc(p.size)}</span><b>${n}</b></div>`}).join('')}).join('')||'<div class="sk-note">No filled bottles in stock.</div>';
+ const ebRows=ebOn()?sizes.map(z=>{const n=st['eb:'+z]||0;return `<div class="sk-r ${low(n)}"><span>${esc(z)}</span>${stkV('eb:'+z,n)}</div>`}).join(''):'<div class="sk-note">Empty bottle count not set yet. Ask the owner to add it in Stock → Empty count.</div>';
+ const filled=oils.map(o=>{const ps=D.products.filter(p=>p.oil===o&&sizeL(p)>0&&(st['pk:'+p.id]||0)!==0);if(!ps.length)return '';return `<div class="sk-oil">${esc(o)}</div>`+ps.map(p=>{const n=st['pk:'+p.id]||0;return `<div class="sk-r ${low(n)}"><span>${esc(p.size)}</span>${stkV('pk:'+p.id,n)}</div>`}).join('')}).join('')||'<div class="sk-note">No filled bottles in stock.</div>';
  const tot=D.products.reduce((a,p)=>a+Math.max(0,st['pk:'+p.id]||0)*(sizeL(p)>0?1:0),0);const loose=oils.map(o=>[o,Math.max(0,st['oil:'+o]||0)]).filter(x=>x[1]>0);
  b.innerHTML=`<div class="sk-card"><div class="sk-h"><b>📦 Stock now</b><button onclick="stkClose()">✕</button></div>
  <div class="sk-sec">🫙 Empty bottles</div>${ebRows}
  <div class="sk-sec">🍾 Filled bottles <span>${tot} pcs</span></div>${filled}
- ${loose.length?`<div class="sk-sec">🛢️ Loose oil</div>${loose.map(([o,k])=>`<div class="sk-r ok"><span>${esc(o)}</span><b>${k} kg</b></div>`).join('')}`:''}
+ ${loose.length?`<div class="sk-sec">🛢️ Loose oil</div>${loose.map(([o,k])=>`<div class="sk-r ok"><span>${esc(o)}</span>${stkV('oil:'+o,k,' kg')}</div>`).join('')}`:''}
  <div class="sk-f">Updated ${new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'})} · <span class="link" onclick="stkOpen()">Refresh</span></div></div>`;
  b.style.display='flex';modalOpen()}
+function stkV(key,n,u){return `<span class="stk-v"><b>${n}${u||''}</b>${myTabs().some(x=>x[0]==='stock')?`<button class="stk-ed" title="Edit quantity" onclick="stkEdit('${encodeURIComponent(key)}',this)">✏️</button>`:''}</span>`}
+function stkEdit(k,btn){const key=decodeURIComponent(k);const v=btn.closest('.stk-v');const cur=stockNow()[key]||0;
+ v.innerHTML=`<input id="stke" type="number" inputmode="decimal" step="any" min="0" value="${Math.max(0,r2(cur))}" onkeydown="if(event.key==='Enter')stkSaveOne('${k}')"><button class="stk-ed stk-ok" onclick="stkSaveOne('${k}')">✓</button><button class="stk-ed" onclick="stkOpen()">✕</button>`;
+ const i=document.getElementById('stke');if(i){i.focus();i.select()}}
+function stkSaveOne(k){const key=decodeURIComponent(k);const e=document.getElementById('stke');if(!e||e.value==='')return toast('Enter the quantity');const n=+e.value;if(isNaN(n)||n<0)return toast('Quantity cannot be negative');
+ const cur=stockNow()[key]||0,d=r2(n-cur);if(!d){stkOpen();return}
+ D.stock.moves.push({id:uid(),date:today(),type:key.startsWith('eb:')?'Empty count':'Adjust',note:'Quick edit (Stock now)',lines:[{key,qty:d}]});
+ save();stkOpen();toast('Quantity updated');render()}
 function stkClose(){const b=document.getElementById('stkBox');if(b)b.style.display='none';modalClose()}
 
 /* ---------- GHANI REPORT (daily production) ---------- */
