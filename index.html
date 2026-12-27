@@ -539,10 +539,12 @@ header{padding-top:calc(7px + env(safe-area-inset-top))!important;padding-bottom
 .ask-card{background:#fffdf8;border-radius:18px;padding:18px;width:100%;max-width:440px;max-height:90vh;overflow:auto;box-shadow:0 24px 70px rgba(0,0,0,.4)}
 .ask-card h3{margin:0 0 10px;font-size:18px}.ask-rows{background:#fbf5e4;border-radius:12px;padding:10px 12px;margin-bottom:10px}.ask-rows>b{white-space:normal;overflow-wrap:anywhere}.ask-card .acts .btn{flex:1}
 .au-r{display:flex;gap:8px 14px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid var(--line);font-size:14.5px}.au-r>div:first-child{flex:1 1 300px;min-width:0;overflow-wrap:anywhere}.au-b{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.lr-l{border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:8px;background:#fffdf8}.lr-t{display:flex;gap:8px;align-items:center}.lr-t select{flex:1;min-width:0;margin:0}.lr-t .lr-q{width:84px;flex:none;margin:0}.lr-c{width:22px!important;height:22px;margin:0!important;flex:none}.lr-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:6px 10px}.lr-m{font-size:13.5px;margin-top:6px}.lr-m:empty{display:none}.lr-w{color:#a16207}.lr-b{color:#b91c1c;font-weight:600}
+.lr-p{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0}.lr-p>div{width:120px;text-align:center;font-size:13px}.lr-p img{width:120px;height:160px;object-fit:cover;border-radius:10px;border:1px solid var(--line);display:block;margin-bottom:4px}.lr-p .btn{margin-left:6px}
 </style>
 </head>
 <body>
-<header><img src="icon-192.png" alt="" class="logo" onerror="this.style.display='none'"><div style="flex:1;min-width:0"><h1 style="margin:0">Keshavv Products <span style="font-size:12px;opacity:.7;font-weight:400">· Kalesar Farms & DePal</span></h1><div id="hdrVerLine" style="font-size:11px;color:rgba(255,255,255,.55);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Update 29 · Created 6 Dec 2026 · Updated 25 Dec 2026</div></div><span class="ver" id="hdrVer">Update 29</span><button class="hdr-icon" id="ebBell" onclick="ebAlertOpen()" title="Empty bottles alert" aria-label="Empty bottles alert" style="display:none;position:relative">⚠️<i id="ebBadge" class="eb-badge" style="display:none"></i></button><button class="hdr-icon" id="rfBtn" onclick="hdrRefresh(this)" title="Refresh" aria-label="Refresh">🔄</button><button class="hdr-icon" onclick="stkOpen()" title="Stock" aria-label="Stock">📦</button><button class="hdr-icon" onclick="gSearchOpen()" title="Search" aria-label="Search">🔍</button><button class="hdr-icon" onclick="gCamOpen()" title="Camera" aria-label="Camera">📷</button><span class="sync" id="syncSt">Local</span><button class="btn sm sec" id="outBtn" style="display:none" onclick="logout()">Logout</button></header>
+<header><img src="icon-192.png" alt="" class="logo" onerror="this.style.display='none'"><div style="flex:1;min-width:0"><h1 style="margin:0">Keshavv Products <span style="font-size:12px;opacity:.7;font-weight:400">· Kalesar Farms & DePal</span></h1><div id="hdrVerLine" style="font-size:11px;color:rgba(255,255,255,.55);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Update 30 · Created 6 Dec 2026 · Updated 27 Dec 2026</div></div><span class="ver" id="hdrVer">Update 30</span><button class="hdr-icon" id="ebBell" onclick="ebAlertOpen()" title="Empty bottles alert" aria-label="Empty bottles alert" style="display:none;position:relative">⚠️<i id="ebBadge" class="eb-badge" style="display:none"></i></button><button class="hdr-icon" id="rfBtn" onclick="hdrRefresh(this)" title="Refresh" aria-label="Refresh">🔄</button><button class="hdr-icon" onclick="stkOpen()" title="Stock" aria-label="Stock">📦</button><button class="hdr-icon" onclick="gSearchOpen()" title="Search" aria-label="Search">🔍</button><button class="hdr-icon" onclick="gCamOpen()" title="Camera" aria-label="Camera">📷</button><span class="sync" id="syncSt">Local</span><button class="btn sm sec" id="outBtn" style="display:none" onclick="logout()">Logout</button></header>
 <div id="login" class="card" style="max-width:420px;margin:70px auto;text-align:center;padding:36px 28px;border-radius:20px;box-shadow:0 8px 40px rgba(26,86,219,.13)">
   <div style="width:72px;height:72px;background:linear-gradient(135deg,#1e3a8a,#2563eb);border-radius:18px;margin:0 auto 20px;display:flex;align-items:center;justify-content:center">
     <span style="font-size:36px">🫙</span>
@@ -559,7 +561,7 @@ header{padding-top:calc(7px + env(safe-area-inset-top))!important;padding-bottom
 <nav id="nav"></nav>
 <main id="main"></main>
 <footer style="text-align:center;padding:18px 16px 28px;font-size:12px;color:#94a3b8;border-top:1px solid #e2e8f0;margin-top:8px">
-  Keshavv Products — Oil Business Manager &nbsp;·&nbsp; <b style="color:#1d4ed8" id="ftVer">Update 29</b> &nbsp;·&nbsp; Dec 2026
+  Keshavv Products — Oil Business Manager &nbsp;·&nbsp; <b style="color:#1d4ed8" id="ftVer">Update 30</b> &nbsp;·&nbsp; Dec 2026
 </footer>
 <div id="more" onclick="if(event.target===this)toggleMore(false)"></div>
 <nav id="bnav"></nav>
@@ -604,11 +606,11 @@ const MAIN_OWNER = "keshavvashwani@gmail.com"; // always has full access + Users
 const DEFAULT_USERS = {"deepanshumaingi@gmail.com":{name:"Deepanshu",role:"manager"},"pallavikatyal23@gmail.com":{name:"Pallavi",role:"manager"}};
 // Build & version info — updated by Claude each time a new version is generated
 const BUILD_INFO = {
-  ver: "29",                              // सीधा serial update number (पहले v2.10 था)
-  builtAt: "25 Dec 2026, 9:19 AM IST",   // जब Claude ने file बनाई
+  ver: "30",                              // सीधा serial update number (पहले v2.10 था)
+  builtAt: "27 Dec 2026, 5:57 PM IST",   // जब Claude ने file बनाई
   builtLabel: "Built",
   createdDate: "6 Dec 2026",             // पहली बार बनाई
-  updatedAt: "25 Dec 2026"  // आखिरी update
+  updatedAt: "27 Dec 2026"  // आखिरी update
 };
 </script>
 
@@ -698,8 +700,9 @@ function busy(){const a=document.activeElement;return a&&['INPUT','SELECT','TEXT
 function safeRender(){if(!busy())render()}
 const pj=s=>migrate(JSON.parse(s));
 /* entries that are on the server but would vanish without being deleted by a person */
+var _gone=new Set();
 const KEEP_K=['sales','receipts','expenses','parties','products','orders','journal','emp','att','dclose'];
-function lostN(r,n){const bin=new Set((n.trash||[]).map(t=>t.x&&t.x.id));let c=0;const f=(a,b)=>{const h=new Set((b||[]).map(x=>x.id));(a||[]).forEach(x=>{if(!h.has(x.id)&&!bin.has(x.id))c++})};KEEP_K.forEach(k=>f(r[k],n[k]));f((r.stock||{}).moves,(n.stock||{}).moves);return c}
+function lostN(r,n){const bin=new Set([..._gone,...(n.trash||[]).map(t=>t.x&&t.x.id)]);let c=0;const f=(a,b)=>{const h=new Set((b||[]).map(x=>x.id));(a||[]).forEach(x=>{if(!h.has(x.id)&&!bin.has(x.id))c++})};KEEP_K.forEach(k=>f(r[k],n[k]));f((r.stock||{}).moves,(n.stock||{}).moves);return c}
 function addOnly(r,l){const f=(a,b)=>{const h=new Set((a||[]).map(x=>x.id));return [...(a||[]),...(b||[]).filter(x=>!h.has(x.id))]};KEEP_K.concat('trash').forEach(k=>r[k]=f(r[k],l[k]));r.stock.moves=f(r.stock.moves,(l.stock||{}).moves);return r}
 function dupNos(d){const c={};(d.sales||[]).forEach(s=>c[s.no]=(c[s.no]||0)+1);return new Set(Object.keys(c).filter(k=>k&&c[k]>1))}
 async function push(){if(!docRef||!dirty)return;if(pushing){pushAgain=true;return}pushing=true;clearTimeout(retryT);setSync('Saving…');
@@ -1228,7 +1231,7 @@ async function regRead(inp,prompt,apply,what){const fs=[...(inp.files||[])];if(!
 const REG_WORDS=`Words: सरसो/सरसों/sarson/mustard = mustard (पीली/पिली/peeli/yellow = Yellow Mustard; काली/kali/black = Black Mustard; plain सरसो = Yellow Mustard). मूंगफली/मुंगफली/मूगफली/moongphali/groundnut = Groundnut. नारियल/नारियला/nariyal/coconut = Coconut. तिल/तील/तीला/til/sesame = Sesame. अलसी/alsi/flax = Flaxseed. बादाम/badam/almond = Almond.`;
 
 /* ---------- PHOTO BESIDE THE NUMBERS (Update 24) ---------- */
-var _pho={p:{counter:[],ghani:[],stock:[]},z:100,i:0,on:true};
+var _pho={p:{counter:[],ghani:[],stock:[],lata:[]},z:100,i:0,on:true};
 function phoReset(k){_pho.p[k]=[];_pho.i=0}
 function phoAdd(k,b){if(_pho.p[k])_pho.p[k].push(b)}
 function phoImgs(k){return _pho.p[k]||[]}
@@ -1686,7 +1689,7 @@ V.stock=()=>{D.stock=D.stock||{start:today(),moves:[]};const st=stockNow();const
 function dashTiles(can,money,nPend){
  const T=[['sale','➕','New Bill',"cart=null;go('sale')"],['counter','🏪','Counter Sale',"go('counter')"],['orders','🧾','Orders',"go('orders')",nPend],['rcpt','₹','Payments',"go('rcpt')"],['parties','👥','Parties',"go('parties')"],['bills','📄','Bills',"go('bills')"],['ghani','⚙️','Ghani',"gh=null;go('ghani')"],['stock','📦','Stock entry',"go('stock')"],['products','🏷️','Products',"go('products')"],['exp','💸','Expenses',"go('exp')"],['books','📒','Day Book',"bkTab='day';go('books')"],['reports','📊','Reports',"go('reports')"]].filter(x=>can(x[0]));
  const C=[['dchk','📋','Day Check',"dcD=today();go('dchk')"],['eve','🌙','Evening Cash',"evD=today();go('eve')"],['staff','👷','Attendance',"stV='day';stD=today();go('staff')"],['mis','🔎','Mismatch',"go('mis')",can('mis')?misCount():0],['audit','🧾','Audit',"go('audit')"]].filter(x=>can(x[0]));
- const A=[['📥','Smart import','siPhoto()'],['⚑','To be checked','chkOpen()',chkCount()],['🫙','Empty / Filled stock','stkOpen()'],['⚠️','Empty bottles alert','ebAlertOpen()'],['🔍','Search','gSearchOpen()'],['📷','Photo entry','gCamOpen()']];
+ const A=[...(lrCan()?[['📝','Lata report','lrOpen()']]:[]),['📥','Smart import','siPhoto()'],['⚑','To be checked','chkOpen()',chkCount()],['🫙','Empty / Filled stock','stkOpen()'],['⚠️','Empty bottles alert','ebAlertOpen()'],['🔍','Search','gSearchOpen()'],['📷','Photo entry','gCamOpen()']];
  if(money)A.push(['🛒','Amazon','openAmazon()']);
  const col=i=>'tc'+(i%8);
  return `<div class="tiles-h">Quick actions</div><div class="tiles">${A.map((a,i)=>`<button class="tile tcs${i%4}" onclick="${a[2]}"><span class="ti">${a[0]}</span><b>${a[1]}</b>${a[3]?`<em>${a[3]}</em>`:''}</button>`).join('')}</div>${T.length?`<div class="tiles-h">Sections</div><div class="tiles">${T.map((x,i)=>`<button class="tile ${col(i)}" onclick="${x[3]}"><span class="ti">${x[1]}</span><b>${x[2]}</b>${x[4]?`<em>${x[4]}</em>`:''}</button>`).join('')}</div>`:''}${C.length?`<div class="tiles-h">Daily checks</div><div class="tiles">${C.map((x,i)=>`<button class="tile ${col(i+3)}" onclick="${x[3]}"><span class="ti">${x[1]}</span><b>${x[2]}</b>${x[4]?`<em>${x[4]}</em>`:''}</button>`).join('')}</div>`:''}`}
@@ -1827,7 +1830,7 @@ function ghOilY(R){const a={};R.forEach(r=>{const o=a[r.oil]=a[r.oil]||{sd:0,md:
 function ghUp(){const t=ghTot();const e=document.getElementById('ghSum');if(e)e.innerHTML=ghSumHtml(t);
  gh.rows.forEach((r,i)=>{const y=document.getElementById('ghy'+i);if(y)y.innerHTML=ghYH(r)});gh.pack.forEach((x,i)=>{const k=document.getElementById('ghk'+i);if(k)k.textContent=x.pid&&x.qty?ghPackKg(x)+' kg':''})}
 function ghSumHtml(t){return `<b>${t.n}</b> ghani · raw material <b>${t.sd} kg</b> · oil <b>${t.md} kg</b> · yield <b>${t.sd?t.y.toFixed(1)+'%':'—'}</b>${t.bt?` · packed <b>${t.bt}</b> bottles (${t.pk} kg oil)`:''}`}
-V.ghani=()=>{if(grg)return grgView();if(!gh)gh=ghNew();ghRecalc();const oils=D.oils||[];const st=stockNow();
+V.ghani=()=>{if(lr)return lrView();if(grg)return grgView();if(!gh)gh=ghNew();ghRecalc();const oils=D.oils||[];const st=stockNow();
  const oilOpt=v=>oils.map(o=>`<option ${o===v?'selected':''}>${esc(o)}</option>`).join('');
  const rows=gh.rows.map((r,i)=>`<div class="ghr"><select onchange="gh.rows[${i}].oil=this.value;ghCalc();render()">${oilOpt(r.oil)}</select>
   <input type="number" inputmode="numeric" placeholder="1" value="${r.n||''}" oninput="gh.rows[${i}].n=+this.value||1;ghCalc()">
@@ -2245,7 +2248,7 @@ window.addEventListener('error',e=>{if(e.target&&e.target!==window&&e.target.tag
 window.addEventListener('unhandledrejection',e=>errShow(e.reason));
 
 /* ---------- old copies (D.trash) and Undo ---------- */
-const BIN_N={sales:'Bill',receipts:'Payment',expenses:'Expense',journal:'Cash / bank entry',orders:'Order',parties:'Party',products:'Product',moves:'Stock entry',att:'Attendance',wa:'WhatsApp staff',users:'User'};
+const BIN_N={sales:'Bill',receipts:'Payment',expenses:'Expense',journal:'Cash / bank entry',dclose:'Evening cash',orders:'Order',parties:'Party',products:'Product',moves:'Stock entry',att:'Attendance',wa:'WhatsApp staff',users:'User'};
 const BIN_MAX=300;
 function binArr(k){if(k==='moves')return D.stock.moves;if(k==='wa')return D.firm.staff=D.firm.staff||[];return D[k]=D[k]||[]}
 function binSet(k,a){if(k==='moves')D.stock.moves=a;else if(k==='wa')D.firm.staff=a;else D[k]=a}
@@ -2259,7 +2262,7 @@ async function binUndo(g){const L=(D.trash||[]).filter(t=>t.g===g);if(!L.length)
  const W=[];L.forEach(t=>{if(t.k==='sales'&&t.act==='del'){const s=D.sales.find(x=>x.id!==t.x.id&&x.no===t.x.no);if(s)W.push(`Invoice no. ${s.no} is now used for ${party(s.partyId).name} ${fmt(s.total)}. Both bills will have the same number.`)}
   if(t.act!=='del'){const c=binArr(t.k).find(x=>binSame(t.k,x,t.x));if(c&&t.y&&JSON.stringify(c)!==t.y)W.push('This entry was changed again after that. The later change will be lost.')}});
  if(W.length&&!await askBox({title:'Put back the old copy?',warn:W,yes:'Put back'}))return;
- L.forEach(t=>{const a=binArr(t.k),i=a.findIndex(x=>binSame(t.k,x,t.x));if(t.act==='add'){if(i>=0)a.splice(i,1);return}const c=JSON.parse(JSON.stringify(t.x));if(i>=0)a[i]=c;else a.push(c);_seen.add((t.k==='moves'?'mv':t.k)+':'+c.id)});
+ L.forEach(t=>{const a=binArr(t.k),i=a.findIndex(x=>binSame(t.k,x,t.x));if(t.act==='add'){_gone.add(t.x.id);if(i>=0)a.splice(i,1);return}const c=JSON.parse(JSON.stringify(t.x));if(i>=0)a[i]=c;else a.push(c);_seen.add((t.k==='moves'?'mv':t.k)+':'+c.id)});
  D.trash=D.trash.filter(t=>t.g!==g);save();render();toast('✅ Put back as it was')}
 /* change one saved entry, keep its old copy, offer Undo */
 function chgRec(k,id,fn,what){const x=binArr(k).find(z=>z.id===id);if(!x)return toast('This entry is not in the app any more');const old=JSON.parse(JSON.stringify(x));fn(x);const g=binPut([{k,x:old,y:x}],'chg',what);save();render();toastUndo(what,()=>binUndo(g))}
@@ -2409,6 +2412,146 @@ async function dropRow(kind,i){const o=kind==='mb'?mb&&mb.bills:kind==='crg'?crg
  toastUndo('Line removed',()=>{o.splice(at,0,x);if(kind==='mb')mb=keep;else if(kind==='crg')crg=keep;else grg=keep;render()})}
 async function dropAll(kind){const n=kind==='mb'?mb.bills.length:kind==='crg'?crg.entries.length:grg.runs.length+grg.pack.length;if(!await askBox({title:'Close this list without saving?',rows:[['Lines not saved',n]],yes:'Close without saving',red:true}))return;const keep=kind==='mb'?mb:kind==='crg'?crg:grg;if(kind==='mb')mb=null;else if(kind==='crg')crg=null;else grg=null;render();
  toastUndo('List closed',()=>{if(kind==='mb')mb=keep;else if(kind==='crg')crg=keep;else grg=keep;render()})}
+
+
+/* =====================================================================
+   Update 30 — 📝 LATA DAILY REPORT: photo of the 2-page form → one check screen → one Save
+   (ghani, bottles filled, goods received, counter sales, cash, empty bottles — stock moves by itself)
+   ===================================================================== */
+var lr=null,_lrT=null;
+function lrCan(){const t=myTabs().map(x=>x[0]);return isBoss()||['ghani','counter','eve'].every(k=>t.includes(k))}
+const LR_EB=['100 ML','250 ML','500 ML','1 LTR','5 LTR'];
+const LR_PAY=()=>[['L','Cash — '+HOLD.L],['P','Cash — '+HOLD.P],['D','Cash — '+HOLD.D],['UPI','Online / UPI'],['CREDIT','Udhaar (credit)']];
+function lrOpen(){if(!lrCan())return msgBox('Not allowed','You do not have access to this work. Ask the owner.');if(!lr)lr={stage:'pages',pages:[]};go('ghani')}
+function lrPick(cam){const id=cam?'lrCam':'lrFile';let i=document.getElementById(id);if(!i){i=document.createElement('input');i.type='file';i.id=id;i.style.display='none';if(cam){i.accept='image/*';i.setAttribute('capture','environment')}else{i.accept='image/*,application/pdf,.pdf';i.multiple=true}document.body.appendChild(i)}i.onchange=()=>lrAdd([...(i.files||[])]);i.value='';i.click()}
+async function lrPdf(f){if(!window.pdfjsLib){try{await loadScript('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js')}catch(e){await loadScript('https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js')}pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'}
+ const doc=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise,o=[];for(let p=1;p<=Math.min(4,doc.numPages);p++){const pg=await doc.getPage(p),v0=pg.getViewport({scale:1}),v=pg.getViewport({scale:1600/Math.max(v0.width,v0.height)});const c=document.createElement('canvas');c.width=Math.round(v.width);c.height=Math.round(v.height);await pg.render({canvasContext:c.getContext('2d'),viewport:v}).promise;o.push(c.toDataURL('image/jpeg',0.85).split(',')[1])}return o}
+async function lrAdd(fs){if(!fs.length||!lr)return;let bad=0;busyMsg('Opening the photo…');for(const f of fs){try{const L=/pdf$/i.test(f.type)||/\.pdf$/i.test(f.name)?await lrPdf(f):[await imgToB64(f)];L.forEach(b=>{if(lr.pages.length<4)lr.pages.push(b)})}catch(e){bad++}}busyMsg('');render();if(bad)msgBox('Could not open '+bad+' file(s)','Please take the photo again, or choose a JPG photo or a PDF.')}
+function lrPrompt(){return `These photos are the pages of ONE filled daily report form of Lata, who works in an Indian wood-pressed oil unit. The form is printed in Hindi, the writing is by hand (Hindi, English or Hinglish).
+The printed form has:
+Top: तारीख (date DD/MM/YYYY).
+1. आज की घानी (oil runs), columns: घानी no. | तेल का नाम oil | माल डाला kg = seed_kg | पहले: बाल्टी का वजन = before_kg | बाद में: बाल्टी + तेल = after_kg | तेल निकला = oil_kg | खल = khal_kg.
+2. आज कितनी बोतल भरी (bottles FILLED today): rows = oils, columns = sizes 100 ML, 250 ML, 500 ML, 1 लीटर, 5 लीटर. The LAST row "शाम को खाली बोतल बची" = EMPTY bottles left → "empty".
+3. आज आया सामान (goods received): name | how much | from whom.
+4. काउंटर की बिक्री (counter sales), columns: customer / phone | product and size | quantity | rate | total | पैसा (who has the money).
+5. शाम का नकद (cash with Lata): सुबह था = opening | आज मिला = got | खर्च = expense (and for what) | सर को दिया = to_sir | मैम को दिया = to_mam | गिनकर निकला = counted | फ़र्क का कारण = reason. Lata may write the amount beside the words and not in the amount column.
+Oils (use exactly one of these): ${(D.oils||[]).join(', ')}. ${REG_WORDS} Short forms: YM = Yellow Mustard, BM = Black Mustard, GN = Groundnut.
+Lata sometimes writes the oil name in the customer column — then it is the product, not a customer.
+Products for sales (id: name):
+${D.products.map(p=>p.id+': '+p.name).join('\n')}
+Size: 1 LTR = 1 लीटर, "1/2" = 500 ML. खल = oil cake, the "Khal (kg)" products, qty in kg.
+Known shops (id: name): ${D.parties.filter(p=>p.id!=='counter'&&p.id!=='amazon').map(p=>p.id+': '+p.name).join('; ')}
+paid: लता/Lata="lata", मैम/Mam="mam", सर/Sir="sir", ऑनलाइन/online/UPI="online", उधार="credit", not written = null.
+A single stroke | is the number 1. A dot alone is not a number. Read each number into the row and column nearest to it. If a number lies between two rows, or is hard to read, still give your best reading AND describe it in English in "unsure".
+Never fill a blank box yourself: blank = null (blank is not 0). Give weights exactly as written. Do not invent anything. What cannot be matched goes in "unread".
+Return JSON only: {"date":"YYYY-MM-DD or null","ghani":[{"oil":"oil or null","seed_kg":n,"before_kg":n,"after_kg":n,"oil_kg":n,"khal_kg":n}],"filled":[{"oil":"oil","size":"100 ML|250 ML|500 ML|1 LTR|5 LTR","qty":n}],"empty":{"100 ML":n,"250 ML":n,"500 ML":n,"1 LTR":n,"5 LTR":n},"received":[{"what":"seed|bottle|other","oil":"oil or null","size":"size or null","qty":n,"unit":"kg|quintal|pcs|null","text":"as written","from":"name or null"}],"sales":[{"pid":"product id or null","text":"as written","qty":n,"rate":n,"total":n,"customer":"name or null","phone":"digits or null","party_id":"id or null","paid":"lata|mam|sir|online|credit|null"}],"cash":{"opening":n,"got":n,"expense":n,"expense_for":"text or null","to_sir":n,"to_mam":n,"counted":n,"reason":"text or null"},"unsure":["..."],"unread":["..."]}`}
+const lrN=v=>v===null||v===undefined||v===''||isNaN(+v)||+v<0?'':+v;
+function lrPid(oil,size){const p=D.products.find(x=>x.oil===oil&&bSize(x)===size);return p?p.id:''}
+function lrOil(v){return (D.oils||[]).find(o=>o.toLowerCase()===String(v||'').toLowerCase().trim())||''}
+function lrBlank(){return {stage:'edit',pages:lr?lr.pages:[],date:today(),runs:[],pack:[],eb:{},inn:[],sales:[],cash:{open:'',got:'',exp:'',expFor:'',head:'Other',sir:'',mam:'',count:'',reason:''},unsure:[],unread:[],noStock:null}}
+function lrFill(o){const B=lrBlank();o=o||{};const T=x=>Array.isArray(x)?x.filter(Boolean):[];B.unsure=T(o.unsure).map(String);B.unread=T(o.unread).map(String);
+ if(dOk(o.date)&&o.date<=today())B.date=o.date;else B.unsure.unshift(o.date?'The date on the form ('+o.date+') is not possible — today is taken':'The date could not be read — today is taken');
+ T(o.ghani).forEach(g=>{const r={oil:lrOil(g.oil),seed:kgFix(g.seed_kg),before:kgFix(g.before_kg),after:kgFix(g.after_kg),khal:kgFix(g.khal_kg)};const ok=kgFix(g.oil_kg);if(r.after===''&&ok!=='')r.after=r2((r.before===''?tare():+r.before)+ok);if(ok!==''&&grgMade(r)!=null&&Math.abs(grgMade(r)-ok)>0.05)B.unsure.push(`Ghani ${B.runs.length+1}: oil written ${ok} kg, but after − before is ${grgMade(r)} kg`);if(r.oil||r.seed!==''||r.after!=='')B.runs.push(r)});
+ T(o.filled).forEach(f=>{if(!(+f.qty>0))return;const p=lrPid(lrOil(f.oil),f.size);if(p)B.pack.push({pid:p,qty:+f.qty});else B.unread.push(`Filled: ${f.oil||'?'} ${f.size||''} × ${f.qty}`)});
+ const e=o.empty||{};LR_EB.forEach(z=>{if(lrN(e[z])!=='')B.eb[z]=lrN(e[z])});
+ T(o.received).forEach(x=>{const q=lrN(x.qty);if(x.what==='seed'&&lrOil(x.oil))B.inn.push({kind:'seed',oil:lrOil(x.oil),size:'1 LTR',qty:q===''?'':x.unit==='quintal'?r2(q*100):q,from:x.from||''});else if(x.what==='bottle'&&LR_EB.includes(x.size))B.inn.push({kind:'eb',oil:(D.oils||[])[0],size:x.size,qty:q,from:x.from||''});else B.unread.push('Received: '+(x.text||'?')+(q!==''?' × '+q:''))});
+ const H={lata:'L',mam:'P',sir:'D',online:'UPI',credit:'CREDIT'};
+ T(o.sales).forEach(s=>{const p=D.products.find(x=>x.id===s.pid);if(!p&&!s.text&&!(+s.total>0))return;const pid=D.parties.some(x=>x.id===s.party_id&&x.id!=='counter'&&x.id!=='amazon')?s.party_id:'counter';const q=+s.qty>0?+s.qty:1;let rt=+s.rate>0?r2(+s.rate):+s.total>0?r2(s.total/q):0;const nr=!rt;if(!rt&&p)rt=pid==='counter'?counterRate(p.id):autoRate(p.id,pid).rate;const pay=H[String(s.paid||'').toLowerCase()];
+  B.sales.push({pid:p?p.id:'',text:p?'':String(s.text||''),qty:q,rate:rt,wt:+s.total>0?+s.total:'',pay:pay||(pid!=='counter'?'CREDIT':'L'),payG:!pay,rateG:nr,cname:String(s.customer||'').trim(),cphone:phFix(s.phone),partyId:pid})});
+ const c=o.cash||{};Object.assign(B.cash,{open:lrN(c.opening),got:lrN(c.got),exp:lrN(c.expense),expFor:String(c.expense_for||''),sir:lrN(c.to_sir),mam:lrN(c.to_mam),count:lrN(c.counted),reason:/^(ok|okay|ठीक|-|nil|none)\.?$/i.test(String(c.reason||'').trim())?'':String(c.reason||'')});
+ lr=B;lrInit()}
+async function lrRead(){if(!lr||!lr.pages.length)return toast('Take the photo first');const L=lr;phoReset('lata');L.pages.forEach(b=>phoAdd('lata',b));busyMsg('Reading the report… (15 to 40 seconds)');
+ try{const out=await aiRead([{text:lrPrompt()},...L.pages.map(b=>({inlineData:{mimeType:'image/jpeg',data:b}}))]);if(lr!==L)return;lrFill(out);busyMsg('');render();window.scrollTo(0,0);toast('Report read — please check it once and press Save')}
+ catch(e){busyMsg('');if(lr!==L)return;lr=lrBlank();lrRows();render();msgBox('The photo could not be read','Your photo is kept beside an empty form. Type the numbers there — one Save still does all the work.\n\nReason: '+String(e&&e.message||e).slice(0,160))}}
+function lrHand(){if(!lr)return;phoReset('lata');lr.pages.forEach(b=>phoAdd('lata',b));lr=lrBlank();lrRows();render()}
+function lrRows(){if(!lr.runs.length)lr.runs.push({oil:'',seed:'',before:'',after:'',khal:''});if(!lr.pack.length)lr.pack.push({pid:'',qty:''});if(!lr.sales.length)lr.sales.push({pid:'',text:'',qty:1,rate:0,wt:'',pay:'L',cname:'',cphone:'',partyId:'counter'});lrInit()}
+/* what is still wrong in a line ('' = can be saved) */
+function lrBad(k,r){if(k==='runs'){if(!r.oil&&!hasV(r.seed)&&!hasV(r.after))return 'Empty line';const w=grgWarn(r);return /^Yield/.test(w)?'':w}
+ if(k==='pack')return !r.pid?'Choose the bottle':!(+r.qty>0)?'Enter the number':'';if(k==='inn')return !(+r.qty>0)?'Enter how much':'';
+ if(!r.pid)return 'Choose the product'+(r.text?' — written: '+r.text:'');if(!(+r.qty>0))return 'Enter the quantity';if(!(+r.rate>0))return 'Enter the rate';if(r.pay==='CREDIT'&&r.partyId==='counter')return 'Udhaar: choose the customer';if(r.cphone&&!phOk(phFix(r.cphone)))return 'Mobile number must have 10 digits — or leave it empty';return ''}
+/* already in the app for this date? */
+function lrSame(){const d=lr.date,mv=D.stock.moves.filter(m=>m.date===d),G=mv.filter(m=>m.gh),us=new Set();
+ lr.runs.forEach(r=>{const m=grgMade(r);r.same=m!=null&&G.some(x=>(x.gh.rows||[]).some(y=>y.oil===r.oil&&Math.abs((+y.seed||0)-(+r.seed||0))<0.06&&Math.abs((+y.made||0)-m)<0.06))});
+ lr.pack.forEach(p=>p.same=!!p.pid&&G.some(x=>(x.gh.pack||[]).some(y=>y.pid===p.pid&&+y.qty===+p.qty)));
+ lr.inn.forEach(p=>p.same=mv.some(m=>(m.type==='Seed Purchase'||m.type==='Empty bottles in')&&m.lines.some(l=>l.key===(p.kind==='seed'?'seed:'+p.oil:'eb:'+p.size)&&Math.abs(l.qty-(p.kind==='seed'?p.qty/100:p.qty))<0.001)));
+ lr.sales.forEach(s=>{const f=D.sales.find(x=>x.date===d&&x.partyId===s.partyId&&!us.has(x.id+s.pid)&&x.items.some(i=>i.pid===s.pid&&+i.qty===+s.qty&&Math.abs(i.rate-s.rate)<0.01));s.same=!!(s.pid&&f);if(f)us.add(f.id+s.pid)});
+ const J=(a,b)=>(D.journal||[]).some(j=>j.date===d&&j.cr==='CASH:L'&&j.dr===a&&Math.abs(j.amount-b)<0.5),c=lr.cash;c.sirS=+c.sir>0&&J('CASH:D',+c.sir);c.mamS=+c.mam>0&&J('CASH:P',+c.mam);c.expS=+c.exp>0&&(D.expenses||[]).some(e=>e.date===d&&e.mode==='Cash-L'&&Math.abs(e.amount-c.exp)<0.5);
+ lr.before=mv.some(m=>m.src==='lata')||D.sales.some(s=>s.src==='lata'&&s.date===d)}
+function lrInit(){lrSame();['runs','pack','inn','sales'].forEach(k=>lr[k].forEach(r=>{r.man=0;r.on=!r.same&&!lrBad(k,r)}));if(lr.noStock===null||lr.nsD!==lr.date){lr.nsD=lr.date;lr.noStock=!!pkCountDate()&&lr.date<=pkCountDate()}}
+/* a later count of empty bottles is already saved → an older count must not change it */
+function lrEbOld(){return D.stock.moves.some(m=>m.type==='Empty count'&&m.date>lr.date)||(D.stock.ebFrom&&D.stock.ebFrom>lr.date)}
+/* writes the report into D. The preview runs the same function on copies, so what is shown is what is saved */
+function lrApply(t0){const d=lr.date,A=[],by=ME.email||'',N='From Lata report';const put=(k,x)=>{x.src='lata';binArr(k).push(x);A.push({k,x,act:'add'});return x};const on=k=>lr[k].filter(r=>r.on&&!lrBad(k,r));
+ const R=on('runs'),P=on('pack').map(p=>({pid:p.pid,qty:+p.qty}));
+ on('inn').forEach(x=>{if(x.kind==='seed')put('moves',{id:uid(),date:d,type:'Seed Purchase',note:N+(x.from?' · '+x.from:''),lines:[{key:'seed:'+x.oil,qty:r2(x.qty/100*1000)/1000}]});else{if(!D.stock.ebFrom)D.stock.ebFrom=d;put('moves',{id:uid(),date:d,type:'Empty bottles in',note:N+(x.from?' · '+x.from:''),lines:[{key:'eb:'+x.size,qty:+x.qty}]})}});
+ if(R.length||P.length){const m=ghMove(d,R.map(r=>({oil:r.oil,n:1,seed:+r.seed||0,gross:+r.after,made:grgMade(r),before:hasV(r.before)?+r.before:tare()})),P,N);
+  R.forEach(r=>{if(!(+r.khal>0))return;const kh='pk:kh_'+String(r.oil).replace(/\W/g,''),l=m.lines.find(x=>x.key===kh);if(l)l.qty=r2(l.qty-Math.max(0,r2((+r.seed||0)-grgMade(r)))+ +r.khal)});
+  if(lr.noStock)P.forEach(p=>{m.lines=m.lines.filter(l=>l.key!=='pk:'+p.pid)});put('moves',m)}
+ const eb=Object.entries(lr.eb).filter(([z,v])=>hasV(v)&&+v>=0);if(eb.length&&!lrEbOld()){if(!D.stock.ebFrom)D.stock.ebFrom=d;const cur=stockNow(d),L=eb.map(([z,v])=>({key:'eb:'+z,qty:r2(+v-(cur['eb:'+z]||0))})).filter(l=>l.qty);if(L.length)put('moves',{id:uid(),date:d,type:'Empty count',note:N,lines:L})}
+ /* one customer = one bill */
+ const G=[];on('sales').forEach(s=>{const k=(s.cname||s.cphone||s.partyId!=='counter')?[s.partyId,s.cname.toLowerCase(),s.cphone,s.pay].join('|'):'';const g=k&&G.find(x=>x.k===k);if(g)g.L.push(s);else G.push({k,s,L:[s]})});
+ G.forEach(({s,L},n)=>{const its=L.map(x=>{const p=D.products.find(y=>y.id===x.pid)||{};return{pid:x.pid,name:p.name,hsn:p.hsn,qty:+x.qty,rate:+x.rate,gst:+p.gst||(p.size==='Khal'?0:5),unit:p.unit||'Pcs.'}});const total=r2(its.reduce((a,x)=>a+x.qty*x.rate,0)),ph=phFix(s.cphone),who=[s.cname,ph].filter(Boolean).join(' · ');
+  const b=put('sales',{id:uid(),at:t0+n,no:nextNo(d),date:d,partyId:s.partyId,items:its,total,note:who||(s.partyId==='counter'?'Counter sale':N),imported:false});if(s.partyId!=='counter')b.igst=partySC(party(s.partyId))!==firmSC();if(lr.noStock)b.noStock=true;
+  if(s.pay!=='CREDIT')put('receipts',{id:uid(),date:d,partyId:s.partyId,amount:total,type:'Payment',mode:s.pay==='UPI'?'UPI':'Cash-'+s.pay,note:(s.partyId==='counter'?'Counter sale ':'Bill ')+b.no})});
+ const c=lr.cash;D.expenses=D.expenses||[];D.journal=D.journal||[];D.dclose=D.dclose||[];
+ if(+c.exp>0&&!c.expS)put('expenses',{id:uid(),date:d,head:c.head||'Other',amount:r2(+c.exp),mode:'Cash-L',note:c.expFor||N});
+ [['sir','D'],['mam','P']].forEach(([f,h])=>{if(+c[f]>0&&!c[f+'S'])put('journal',{id:uid(),date:d,vt:'Contra',dr:'CASH:'+h,cr:'CASH:L',amount:r2(+c[f]),note:'Cash handed over: '+HOLD.L+' → '+HOLD[h],by,at:t0})});
+ const L=accLedger('CASH:L',d,d),o={A,books:L.cb,ob:L.ob,got:r2(L.rows.filter(r=>r.d>0).reduce((a,r)=>a+r.d,0)),out:r2(L.rows.reduce((a,r)=>a+r.c,0)),df:null,G};
+ if(hasV(c.count)){o.df=r2(+c.count-L.cb);const x={id:'dc_'+d+'_L',date:d,h:'L',counted:r2(+c.count),books:L.cb,diff:o.df,note:c.reason||'',by,at:t0+5};const i=D.dclose.findIndex(y=>y.id===x.id);if(i>=0){A.push({k:'dclose',x:JSON.parse(JSON.stringify(D.dclose[i])),y:x,act:'chg'});D.dclose[i]=x}else put('dclose',x)}
+ return o}
+function lrPreview(){const K=['sales','receipts','expenses','journal','dclose'],k0={},S0=D.stock;K.forEach(k=>{k0[k]=D[k];D[k]=[...(D[k]||[])]});const was=stockNow();D.stock={...S0,moves:[...S0.moves]};
+ try{const o=lrApply(Date.now());o.was=was;o.now=stockNow();return o}finally{D.stock=S0;K.forEach(k=>{if(k0[k]===undefined)delete D[k];else D[k]=k0[k]})}}
+/* ---------- the check screen ---------- */
+function lrS(k,i,f,v){const r=lr[k][i];if(!r)return;r[f]=v===''?'':isNaN(v)||f==='cname'||f==='cphone'||f==='from'?v:+v;if(f==='rate')r.rateG=false;lrSoon()}
+function lrC(f,v){lr.cash[f]=v;lrSoon()}
+function lrSoon(){clearTimeout(_lrT);_lrT=setTimeout(lrUp,250)}
+function lrTick(k,i,v){lr[k][i].on=v;lr[k][i].man=1;lrUp()}
+function lrDel(k,i){const x=lr[k][i];lr[k].splice(i,1);render();toastUndo('Line removed',()=>{if(lr&&lr[k]){lr[k].splice(i,0,x);render()}})}
+function lrNew(k){lr[k].push(k==='runs'?{oil:'',seed:'',before:'',after:'',khal:''}:k==='pack'?{pid:'',qty:''}:k==='inn'?{kind:'seed',oil:(D.oils||[])[0],size:'1 LTR',qty:'',from:''}:{pid:'',text:'',qty:1,rate:0,wt:'',pay:'L',cname:'',cphone:'',partyId:'counter'});render()}
+function lrMsg(k,r){const b=lrBad(k,r);let t='';if(k==='runs'){const m=grgMade(r);if(m!=null&&m>0)t=`Oil <b>${m} kg</b>${+r.seed>0?' · yield <b>'+(m/r.seed*100).toFixed(1)+'%</b>':''}`;const w=grgWarn(r);if(!b&&w)t+=` <span class="lr-w">⚠ ${esc(w)}</span>`}
+ if(k==='sales'&&r.pid){t=`<b>${fmt(r2((+r.qty||0)*(+r.rate||0)))}</b>`;if(+r.wt>0&&Math.abs(r.wt-r.qty*r.rate)>0.5)t+=` <span class="lr-w">⚠ Written total ${fmt(r.wt)}</span>`;if(r.rateG)t+=' <span class="lr-w">⚠ Rate was not written — last rate taken</span>';if(r.payG)t+=` <span class="lr-w">⚠ Money was not written — ${r.pay==='CREDIT'?'udhaar':esc(HOLD.L)} taken</span>`}
+ if(b)t+=` <span class="lr-b">✕ ${esc(b)} — this line is not saved</span>`;else if(r.same)t+=' <span class="lr-w">= Already in the app</span>';return t}
+function lrSum(){let o;try{o=lrPreview()}catch(e){return {h:`<div class="al red">Could not calculate: ${esc(e.message)}</div>`,c:'',n:0}}
+ const ch=Object.keys({...o.was,...o.now}).filter(k=>Math.abs((o.now[k]||0)-(o.was[k]||0))>0.0005).sort((a,b)=>'sopke'.indexOf(a[0])-'sopke'.indexOf(b[0])),q=k=>k.startsWith('seed:')?v=>r2(v*100)+' kg':k.startsWith('oil:')||k.startsWith('pk:kh_')?v=>r2(v)+' kg':v=>r2(v)+' pcs';
+ const h=ch.length?`<div class="tw"><table><tr><th>Stock</th><th class="n">Now</th><th class="n">Change</th><th class="n">After</th></tr>${ch.map(k=>{const f=q(k),a=o.was[k]||0,b=o.now[k]||0,nm=k.startsWith('seed:')?k.slice(5)+' seed':k.startsWith('oil:')?k.slice(4)+' loose oil':k.startsWith('eb:')?'Empty bottle '+k.slice(3):keyLabel(k);return `<tr><td>${esc(nm)}</td><td class="n">${f(a)}</td><td class="n ${b>a?'cr':'dr'}">${b>a?'+':''}${f(b-a)}</td><td class="n"><b class="${b<0?'dr':''}">${f(b)}</b></td></tr>`}).join('')}</table></div>${ch.some(k=>(o.now[k]||0)<0)?'<div class="al amber" style="margin-top:8px">⚠ Red = stock goes below zero. The old stock in the app is less than the real stock — count the stock once. You can still save.</div>':''}`:'<p class="muted">No change in stock.</p>';
+ const c=lr.cash;let m=`<div class="kv2"><span>Morning (app)</span><b>${fmt(o.ob)}</b><span>＋ Cash received by ${esc(HOLD.L)}</span><b>${fmt(o.got)}</b><span>− Spent and handed over</span><b>${fmt(o.out)}</b><span><b>Should be</b></span><b>${fmt(o.books)}</b><span><b>Counted</b></span><b>${hasV(c.count)?fmt(+c.count):'—'}</b></div>`;
+ if(o.df!==null)m+=Math.abs(o.df)<1?'<div class="al ok2" style="margin-top:8px">✔ Cash is equal</div>':`<div class="al ${o.df<0?'red':'amber'}" style="margin-top:8px">Cash is ${o.df<0?'SHORT':'MORE'} by <b>${fmt(Math.abs(o.df))}</b> — write the reason</div>`;else m+='<div class="al amber" style="margin-top:8px">Counted cash is not written — evening cash will not be closed.</div>';
+ if(hasV(c.open)&&Math.abs(c.open-o.ob)>=1)m+=`<div class="al amber" style="margin-top:6px">Form says morning cash ${fmt(+c.open)}, the app says ${fmt(o.ob)}.</div>`;if(hasV(c.got)&&Math.abs(c.got-o.got)>=1)m+=`<div class="al amber" style="margin-top:6px">Form says cash received ${fmt(+c.got)}, the sales here give ${fmt(o.got)}.</div>`;
+ ['sir','mam','exp'].forEach(f=>{if(c[f+'S'])m+=`<div class="al amber" style="margin-top:6px">${f==='sir'?'Given to '+esc(HOLD.D):f==='mam'?'Given to '+esc(HOLD.P):'Expense'} ${fmt(+c[f])} is already in the app — not added again.</div>`});
+ return {h,c:m,n:o.A.length,bills:o.G.length,o}}
+function lrLeft(){const o=[];[['runs','Ghani'],['pack','Filled bottles'],['inn','Goods received'],['sales','Sale']].forEach(([k,l])=>lr[k].forEach((r,i)=>{const b=lrBad(k,r);if(b==='Empty line'||(k==='pack'&&!r.pid&&!hasV(r.qty))||(k==='sales'&&!r.pid&&!r.text&&!r.cname))return;if(!r.on||b)o.push(`${l} ${i+1}: ${b||(r.same?'already in the app':'not ticked')}`)}));return o}
+function lrUp(){if(!lr||lr.stage!=='edit'||tab!=='ghani')return;lrSame();['runs','pack','inn','sales'].forEach(k=>lr[k].forEach((r,i)=>{if(!r.man)r.on=!r.same&&!lrBad(k,r);const c=document.getElementById(`lrk_${k}_${i}`),m=document.getElementById(`lrm_${k}_${i}`);if(c)c.checked=!!r.on&&!lrBad(k,r);if(m)m.innerHTML=lrMsg(k,r)}));
+ const s=lrSum(),L=lrLeft(),q=(i,h)=>{const e=document.getElementById(i);if(e)e.innerHTML=h};q('lr_stock',s.h);q('lr_cash',s.c);q('lr_left',L.length?`<div class="al amber"><b>Will not be saved:</b><br>${L.map(esc).join('<br>')}</div>`:'');const b=document.getElementById('lr_go');if(b)b.disabled=!s.n}
+function lrDate(v){if(!dOk(v)||v>today())return;lr.date=v;lrInit();dRender(document.activeElement)}
+function lrView(){if(lr.stage==='pages')return `<div class="card"><h2>📝 Lata daily report</h2><p class="muted">Take a photo of both pages of the filled form. The app fills everything — ghani, bottles, sales, cash and stock. You check it once and press Save.</p>
+  ${lr.pages.length?`<div class="lr-p">${lr.pages.map((b,i)=>`<div><img alt="" src="data:image/jpeg;base64,${b}"><span>Page ${i+1}</span><button class="btn sm red" onclick="lr.pages.splice(${i},1);render()">✕</button></div>`).join('')}</div>`:''}
+  <div class="acts"><button class="btn ${lr.pages.length>1?'sec':''}" onclick="lrPick(true)">📷 ${lr.pages.length?'Take photo of page '+(lr.pages.length+1):'Take photo of page 1'}</button><button class="btn sec" onclick="lrPick(false)">🖼 Choose photos or PDF</button></div>
+  ${lr.pages.length?`<div class="acts"><button class="btn" style="flex:1" onclick="lrRead()">✨ Read ${lr.pages.length} page${lr.pages.length>1?'s':''} and fill the report</button></div>${lr.pages.length===1?'<p class="muted">Only 1 page is added. Sales and cash are on page 2.</p>':''}`:''}
+  <p style="margin:12px 0 0"><span class="link" onclick="lrHand()">Type the report by hand</span> · <span class="link" onclick="lr=null;render()">Close</span></p></div>`;
+ if(lr.stage==='done')return `<div class="card"><h2>✅ Lata report saved — ${dmy(lr.date)}</h2><div class="kv2">${lr.sum.map(r=>`<span>${esc(r[0])}</span><b>${esc(r[1])}</b>`).join('')}</div><div class="acts"><button class="btn" onclick="lr=null;go('dash')">Done</button><button class="btn sec" onclick="stkOpen()">📦 See stock</button><button class="btn sec" onclick="lrUndo()">↩ Undo this report</button></div></div>`;
+ const t=today(),oils=D.oils||[],P=lr.pack,ck=(k,r,i)=>`<input type="checkbox" class="lr-c" id="lrk_${k}_${i}" aria-label="Save this line" ${r.on&&!lrBad(k,r)?'checked':''} onchange="lrTick('${k}',${i},this.checked)">`,x=(k,i)=>`<button class="btn sm red" aria-label="Remove line" onclick="lrDel('${k}',${i})">✕</button>`,num=(k,i,f,l,v)=>`<div><label>${l}</label><input type="number" inputmode="decimal" value="${v??''}" oninput="lrS('${k}',${i},'${f}',this.value)"></div>`,msg=(k,r,i)=>`<div class="lr-m" id="lrm_${k}_${i}">${lrMsg(k,r)}</div>`,opt=(L,v)=>L.map(o=>`<option value="${esc(o[0])}" ${o[0]===v?'selected':''}>${esc(o[1])}</option>`).join('');
+ const s=lrSum(),L=lrLeft(),c=lr.cash,inp=(f,l,ty)=>`<div><label>${l}</label><input ${ty?'':'type="number" inputmode="decimal"'} value="${esc(c[f]??'')}" oninput="lrC('${f}',this.value)"></div>`;
+ return phoWrap('lata',`<div class="card"><h2>📝 Lata report — check once and save</h2><label>Date</label><input type="date" value="${lr.date}" max="${t}" onchange="lrDate(this.value)">
+ ${lr.before?`<div class="al red" style="margin-top:8px">A Lata report of ${dmy(lr.date)} is already saved. Lines that are already in the app are not ticked.</div>`:''}${lr.unsure.length?`<div class="al amber" style="margin-top:8px"><b>Please check these:</b><br>${lr.unsure.map(esc).join('<br>')}</div>`:''}${lr.unread.length?`<div class="al amber" style="margin-top:8px"><b>Could not be matched — add by hand:</b><br>${lr.unread.map(esc).join('<br>')}</div>`:''}</div>
+ <div class="card"><h2>1. ⚙️ Ghani</h2>${lr.runs.map((r,i)=>`<div class="lr-l"><div class="lr-t">${ck('runs',r,i)}<select onchange="lr.runs[${i}].oil=this.value;lrUp()"><option value="">— oil —</option>${opt(oils.map(o=>[o,o]),r.oil)}</select>${x('runs',i)}</div><div class="lr-g">${num('runs',i,'seed','Raw material kg',r.seed)}${num('runs',i,'before','Before kg (bucket)',r.before)}${num('runs',i,'after','After kg (bucket + oil)',r.after)}${num('runs',i,'khal','Khal kg',r.khal)}</div>${msg('runs',r,i)}</div>`).join('')||'<p class="muted">No ghani written.</p>'}<button class="btn sm sec" onclick="lrNew('runs')">+ Add ghani</button></div>
+ <div class="card"><h2>2. 🍾 Bottles filled</h2>${lr.noStock||pkCountDate()>=lr.date&&pkCountDate()?`<label class="al amber" style="display:flex;gap:8px;align-items:flex-start;color:inherit"><input type="checkbox" class="lr-c" ${lr.noStock?'checked':''} onchange="lr.noStock=this.checked;lrUp()"><span>Filled bottles were already counted on ${dmy(pkCountDate())} — do not change filled bottles again for this report</span></label>`:''}${P.map((r,i)=>`<div class="lr-l"><div class="lr-t">${ck('pack',r,i)}<select onchange="lr.pack[${i}].pid=this.value;lrUp()"><option value="">— bottle —</option>${opt(D.products.filter(p=>bSize(p)).map(p=>[p.id,p.name]),r.pid)}</select><input class="lr-q" type="number" inputmode="numeric" aria-label="Bottles" value="${r.qty}" oninput="lrS('pack',${i},'qty',this.value)">${x('pack',i)}</div>${msg('pack',r,i)}</div>`).join('')||'<p class="muted">No bottles written.</p>'}<button class="btn sm sec" onclick="lrNew('pack')">+ Add bottle</button>
+  <h3 class="ghh">Empty bottles left in the evening</h3>${lrEbOld()?'<p class="muted">A later count of empty bottles is already saved, so this count is not used.</p>':`<div class="lr-g">${LR_EB.map(z=>`<div><label>${z}</label><input type="number" inputmode="numeric" value="${lr.eb[z]??''}" oninput="lr.eb['${z}']=this.value;lrSoon()"></div>`).join('')}</div>`}</div>
+ <div class="card"><h2>3. 🚚 Goods received</h2>${lr.inn.map((r,i)=>`<div class="lr-l"><div class="lr-t">${ck('inn',r,i)}<select onchange="lr.inn[${i}].kind=this.value;render()">${opt([['seed','Seed'],['eb','Empty bottles']],r.kind)}</select>${r.kind==='seed'?`<select onchange="lr.inn[${i}].oil=this.value;lrUp()">${opt(oils.map(o=>[o,o]),r.oil)}</select>`:`<select onchange="lr.inn[${i}].size=this.value;lrUp()">${opt(LR_EB.map(o=>[o,o]),r.size)}</select>`}${x('inn',i)}</div><div class="lr-g">${num('inn',i,'qty',r.kind==='seed'?'Kg':'Pieces',r.qty)}<div><label>From</label><input value="${esc(r.from)}" oninput="lrS('inn',${i},'from',this.value)"></div></div>${msg('inn',r,i)}</div>`).join('')||'<p class="muted">Nothing received.</p>'}<button class="btn sm sec" onclick="lrNew('inn')">+ Add goods</button></div>
+ <div class="card"><h2>4. 🏪 Counter sales</h2>${lr.sales.map((r,i)=>`<div class="lr-l"><div class="lr-t">${ck('sales',r,i)}<select onchange="const r=lr.sales[${i}];r.pid=this.value;if(r.pid&&!(+r.rate>0))r.rate=counterRate(r.pid);render()">${prodOpts(r.pid,true)}</select>${x('sales',i)}</div><div class="lr-g">${num('sales',i,'qty','Qty',r.qty)}${num('sales',i,'rate','Rate',r.rate||'')}<div><label>Money</label><select onchange="lr.sales[${i}].pay=this.value;lr.sales[${i}].payG=false;render()">${opt(LR_PAY(),r.pay)}</select></div><div><label>Customer</label><input value="${esc(r.cname)}" oninput="lrS('sales',${i},'cname',this.value)"></div><div><label>Phone</label><input type="tel" value="${esc(r.cphone)}" oninput="lrS('sales',${i},'cphone',this.value)"></div>${r.pay==='CREDIT'||r.partyId!=='counter'?`<div><label>Sold to</label><select onchange="lr.sales[${i}].partyId=this.value;render()"><option value="counter">— choose customer —</option>${opt(D.parties.filter(p=>p.id!=='counter'&&p.id!=='amazon').map(p=>[p.id,p.name]),r.partyId)}</select></div>`:''}</div>${msg('sales',r,i)}</div>`).join('')||'<p class="muted">No sale written.</p>'}<button class="btn sm sec" onclick="lrNew('sales')">+ Add sale</button></div>
+ <div class="card"><h2>5. 🌙 Cash with ${esc(HOLD.L)}</h2><div class="lr-g">${inp('sir','Given to '+esc(HOLD.D))}${inp('mam','Given to '+esc(HOLD.P))}${inp('exp','Spent ₹')}${inp('expFor','Spent on',1)}<div><label>Expense head</label><select onchange="lrC('head',this.value)">${opt(EX_HEADS.map(o=>[o,o]),c.head)}</select></div>${inp('count','Counted in the evening ₹')}${inp('reason','Reason if different',1)}</div><div id="lr_cash" style="margin-top:10px">${s.c}</div></div>
+ <div class="card"><h2>📦 Stock after saving</h2><div id="lr_stock">${s.h}</div></div>
+ <div class="card"><div id="lr_left">${L.length?`<div class="al amber"><b>Will not be saved:</b><br>${L.map(esc).join('<br>')}</div>`:''}</div><div class="acts" style="margin:0"><button class="btn" id="lr_go" style="flex:1" onclick="lrSave()" ${s.n?'':'disabled'}>✅ Save the whole report</button><button class="btn sec" onclick="lrCancel()">Cancel</button></div></div>`)}
+async function lrCancel(){if(!await askBox({title:'Close this report without saving?',text:'Nothing of this report will be saved.',yes:'Close without saving',no:'Go back',red:true}))return;const k=lr;lr=null;render();toastUndo('Report closed',()=>{lr=k;go('ghani')})}
+async function lrSave(){const L0=lr;if(!lr||lr.stage!=='edit')return;clearTimeout(_lrT);lrUp();if(!dOk(lr.date)||lr.date>today())return toast('Check the date');if(!oldOk(lr.date))return;
+ const pv=lrPreview();if(!pv.A.length)return toast('Nothing to save');const left=lrLeft();
+ if(left.length&&!await askBox({title:'Some lines will not be saved',warn:left.slice(0,8),text:'You can go back and complete them, or save the rest now.',yes:'Save the rest',no:'Go back'}))return;if(lr!==L0)return;
+ if(pv.df!==null&&Math.abs(pv.df)>=1&&String(lr.cash.reason||'').trim().length<3){const R=await askBox({title:'Counted cash is different from the app',rows:[['Counted',fmt(+lr.cash.count)],['Should be',fmt(pv.books)],[pv.df<0?'Short by':'More by',fmt(Math.abs(pv.df))]],input:{label:'Reason',min:3,err:'Write the reason'},yes:'Save report',no:'Go back'});if(!R||lr!==L0)return;lr.cash.reason=R.text}
+ const eb0=D.stock.ebFrom,o=lrApply(Date.now()),g=binPut(o.A,'add','Lata report '+dmy(lr.date));save();
+ const n=k=>o.A.filter(a=>a.k===k).length,gm=o.A.find(a=>a.x.gh),R=gm?gm.x.gh.rows:[],P=gm?gm.x.gh.pack:[],bills=o.A.filter(a=>a.k==='sales').map(a=>a.x),ids=o.A.map(a=>a.k+':'+(a.y||a.x).id);
+ const sum=[['Ghani',R.length?R.length+' · oil '+r2(R.reduce((a,r)=>a+r.made,0))+' kg':'—'],['Bottles filled',P.reduce((a,p)=>a+p.qty,0)||'—'],['Bills',bills.length?bills.map(b=>b.no).join(', ')+' · '+fmt(bills.reduce((a,b)=>a+b.total,0)):'—'],['Given to '+HOLD.D,+lr.cash.sir>0?fmt(+lr.cash.sir):'—'],['Given to '+HOLD.P,+lr.cash.mam>0?fmt(+lr.cash.mam):'—'],['Evening cash',o.df===null?'not counted':fmt(+lr.cash.count)+(Math.abs(o.df)<1?' ✔':' · difference '+fmt(o.df))],['Not saved',left.length?left.length+' line(s)':'—']];
+ lr={stage:'done',date:lr.date,g,eb0,sum,pages:[]};phoReset('lata');render();window.scrollTo(0,0);
+ vSaved('Lata report',d=>ids.every(z=>{const i=z.indexOf(':'),k=z.slice(0,i),a=k==='moves'?d.stock.moves:d[k];return (a||[]).some(x=>x.id===z.slice(i+1))}))}
+async function lrUndo(){const L=lr;if(!L||L.stage!=='done')return;if(!await askBox({title:'Undo the whole report?',rows:[['Date',dmy(L.date)]],text:'All entries and stock changes of this report are taken back.',yes:'Undo report',red:true}))return;if(!L.eb0)delete D.stock.ebFrom;lr=null;await binUndo(L.g)}
 
 
 /* ---------- REPORTS ---------- */
@@ -3271,7 +3414,8 @@ function gCamReviewClose(){
 <div id="gCam" onclick="if(event.target===this)gCamClose()">
   <div id="gCamBox">
     <h3>📷 Entry from photo</h3>
-    <button class="btn" style="width:100%;margin-bottom:10px" onclick="gCamClose();siPhoto()">📥 Smart import — many photos at once</button>
+    <button class="btn" style="width:100%;margin-bottom:10px" onclick="gCamClose();lrOpen()">📝 Lata daily report — both pages</button>
+    <button class="btn sec" style="width:100%;margin-bottom:10px" onclick="gCamClose();siPhoto()">📥 Smart import — many photos at once</button>
     <p>What is in this photo?</p>
     <div class="gcam-opts">
       <div class="gcam-opt" onclick="gCamPick('bill')">
