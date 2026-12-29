@@ -546,7 +546,7 @@ header{padding-top:calc(7px + env(safe-area-inset-top))!important;padding-bottom
 </style>
 </head>
 <body>
-<header><img src="icon-192.png" alt="" class="logo" onerror="this.style.display='none'"><div style="flex:1;min-width:0"><h1 style="margin:0">Keshavv Products <span style="font-size:12px;opacity:.7;font-weight:400">· Kalesar Farms & DePal</span></h1><div id="hdrVerLine" style="font-size:11px;color:rgba(255,255,255,.55);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Update 31 · Created 6 Dec 2026 · Updated 28 Dec 2026</div></div><span class="ver" id="hdrVer">Update 31</span><button class="hdr-icon" id="ebBell" onclick="ebAlertOpen()" title="Empty bottles alert" aria-label="Empty bottles alert" style="display:none;position:relative">⚠️<i id="ebBadge" class="eb-badge" style="display:none"></i></button><button class="hdr-icon" id="rfBtn" onclick="hdrRefresh(this)" title="Refresh" aria-label="Refresh">🔄</button><button class="hdr-icon" onclick="stkOpen()" title="Stock" aria-label="Stock">📦</button><button class="hdr-icon" onclick="gSearchOpen()" title="Search" aria-label="Search">🔍</button><button class="hdr-icon" onclick="gCamOpen()" title="Camera" aria-label="Camera">📷</button><span class="sync" id="syncSt">Local</span><button class="btn sm sec" id="outBtn" style="display:none" onclick="logout()">Logout</button></header>
+<header><img src="icon-192.png" alt="" class="logo" onerror="this.style.display='none'"><div style="flex:1;min-width:0"><h1 style="margin:0">Keshavv Products <span style="font-size:12px;opacity:.7;font-weight:400">· Kalesar Farms & DePal</span></h1><div id="hdrVerLine" style="font-size:11px;color:rgba(255,255,255,.55);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Update 32 · Created 6 Dec 2026 · Updated 29 Dec 2026</div></div><span class="ver" id="hdrVer">Update 32</span><button class="hdr-icon" id="ebBell" onclick="ebAlertOpen()" title="Empty bottles alert" aria-label="Empty bottles alert" style="display:none;position:relative">⚠️<i id="ebBadge" class="eb-badge" style="display:none"></i></button><button class="hdr-icon" id="rfBtn" onclick="hdrRefresh(this)" title="Refresh" aria-label="Refresh">🔄</button><button class="hdr-icon" onclick="stkOpen()" title="Stock" aria-label="Stock">📦</button><button class="hdr-icon" onclick="gSearchOpen()" title="Search" aria-label="Search">🔍</button><button class="hdr-icon" onclick="gCamOpen()" title="Camera" aria-label="Camera">📷</button><span class="sync" id="syncSt">Local</span><button class="btn sm sec" id="outBtn" style="display:none" onclick="logout()">Logout</button></header>
 <div id="login" class="card" style="max-width:420px;margin:70px auto;text-align:center;padding:36px 28px;border-radius:20px;box-shadow:0 8px 40px rgba(26,86,219,.13)">
   <div style="width:72px;height:72px;background:linear-gradient(135deg,#1e3a8a,#2563eb);border-radius:18px;margin:0 auto 20px;display:flex;align-items:center;justify-content:center">
     <span style="font-size:36px">🫙</span>
@@ -563,7 +563,7 @@ header{padding-top:calc(7px + env(safe-area-inset-top))!important;padding-bottom
 <nav id="nav"></nav>
 <main id="main"></main>
 <footer style="text-align:center;padding:18px 16px 28px;font-size:12px;color:#94a3b8;border-top:1px solid #e2e8f0;margin-top:8px">
-  Keshavv Products — Oil Business Manager &nbsp;·&nbsp; <b style="color:#1d4ed8" id="ftVer">Update 31</b> &nbsp;·&nbsp; Dec 2026
+  Keshavv Products — Oil Business Manager &nbsp;·&nbsp; <b style="color:#1d4ed8" id="ftVer">Update 32</b> &nbsp;·&nbsp; Dec 2026
 </footer>
 <div id="more" onclick="if(event.target===this)toggleMore(false)"></div>
 <nav id="bnav"></nav>
@@ -608,11 +608,11 @@ const MAIN_OWNER = "keshavvashwani@gmail.com"; // always has full access + Users
 const DEFAULT_USERS = {}; // users live only on the server
 // Build & version info — updated by Claude each time a new version is generated
 const BUILD_INFO = {
-  ver: "31",                              // सीधा serial update number (पहले v2.10 था)
-  builtAt: "28 Dec 2026, 8:40 AM IST",   // जब Claude ने file बनाई
+  ver: "32",                              // सीधा serial update number (पहले v2.10 था)
+  builtAt: "29 Dec 2026, 6:27 PM IST",   // जब Claude ने file बनाई
   builtLabel: "Built",
   createdDate: "6 Dec 2026",             // पहली बार बनाई
-  updatedAt: "28 Dec 2026"  // आखिरी update
+  updatedAt: "29 Dec 2026"  // आखिरी update
 };
 </script>
 
@@ -2394,7 +2394,8 @@ async function lrPdf(f){if(!window.pdfjsLib){try{await loadScript('https://cdnjs
 async function lrAdd(fs){if(!fs.length||!lr)return;let bad=0;busyMsg('Opening the photo…');for(const f of fs){try{const L=/pdf$/i.test(f.type)||/\.pdf$/i.test(f.name)?await lrPdf(f):[await imgToB64(f)];L.forEach(b=>{if(lr.pages.length<4)lr.pages.push(b)})}catch(e){bad++}}busyMsg('');render();if(bad)msgBox('Could not open '+bad+' file(s)','Please take the photo again, or choose a JPG photo or a PDF.')}
 function lrPrompt(){return `These photos are the pages of ONE filled daily report form of Lata, who works in an Indian wood-pressed oil unit. The form is printed in Hindi, the writing is by hand (Hindi, English or Hinglish).
 The printed form has:
-Top: तारीख (date DD/MM/YYYY).
+Top: तारीख (date DD/MM/YYYY) and दिन (day). Sometimes the two are swapped: the date is then written on the दिन line.
+Numbers may be in English or Devanagari digits (२=2, ३=3, ५=5, ८=8, ९=9), even mixed in one number.
 1. आज की घानी (oil runs), columns: घानी no. | तेल का नाम oil | माल डाला kg = seed_kg | पहले: बाल्टी का वजन = before_kg | बाद में: बाल्टी + तेल = after_kg | तेल निकला = oil_kg | खल = khal_kg.
 2. आज कितनी बोतल भरी (bottles FILLED today): rows = oils, columns = sizes 100 ML, 250 ML, 500 ML, 1 लीटर, 5 लीटर. The LAST row "शाम को खाली बोतल बची" = EMPTY bottles left → "empty".
 3. आज आया सामान (goods received): name | how much | from whom.
@@ -2407,6 +2408,7 @@ ${D.products.map(p=>p.id+': '+p.name).join('\n')}
 Size: 1 LTR = 1 लीटर, "1/2" = 500 ML. खल = oil cake, the "Khal (kg)" products, qty in kg.
 Known shops (id: name): ${D.parties.filter(p=>p.id!=='counter'&&p.id!=='amazon').map(p=>p.id+': '+p.name).join('; ')}
 paid: लता/Lata="lata", मैम/Mam="mam", सर/Sir="sir", ऑनलाइन/online/UPI="online", उधार="credit", not written = null.
+A last ghani line that has no oil name and only adds up the lines above is a TOTAL, not a ghani: leave it out.
 A single stroke | is the number 1. A dot alone is not a number. Read each number into the row and column nearest to it. If a number lies between two rows, or is hard to read, still give your best reading AND describe it in English in "unsure".
 Never fill a blank box yourself: blank = null (blank is not 0). Give weights exactly as written. Do not invent anything. What cannot be matched goes in "unread".
 Return JSON only: {"date":"YYYY-MM-DD or null","ghani":[{"oil":"oil or null","seed_kg":n,"before_kg":n,"after_kg":n,"oil_kg":n,"khal_kg":n}],"filled":[{"oil":"oil","size":"100 ML|250 ML|500 ML|1 LTR|5 LTR","qty":n}],"empty":{"100 ML":n,"250 ML":n,"500 ML":n,"1 LTR":n,"5 LTR":n},"received":[{"what":"seed|bottle|other","oil":"oil or null","size":"size or null","qty":n,"unit":"kg|quintal|pcs|null","text":"as written","from":"name or null"}],"sales":[{"pid":"product id or null","text":"as written","qty":n,"rate":n,"total":n,"customer":"name or null","phone":"digits or null","party_id":"id or null","paid":"lata|mam|sir|online|credit|null"}],"cash":{"opening":n,"got":n,"expense":n,"expense_for":"text or null","to_sir":n,"to_mam":n,"counted":n,"reason":"text or null"},"unsure":["..."],"unread":["..."]}`}
@@ -2416,12 +2418,12 @@ function lrOil(v){return (D.oils||[]).find(o=>o.toLowerCase()===String(v||'').to
 function lrBlank(){return {stage:'edit',pages:lr?lr.pages:[],date:today(),runs:[],pack:[],eb:{},inn:[],sales:[],cash:{open:'',got:'',exp:'',expFor:'',head:'Other',sir:'',mam:'',count:'',reason:''},unsure:[],unread:[],noStock:null}}
 function lrFill(o){const B=lrBlank();o=o||{};const T=x=>Array.isArray(x)?x.filter(Boolean):[];B.unsure=T(o.unsure).map(String);B.unread=T(o.unread).map(String);
  if(dOk(o.date)&&o.date<=today())B.date=o.date;else B.unsure.unshift(o.date?'The date on the form ('+o.date+') is not possible — today is taken':'The date could not be read — today is taken');
- T(o.ghani).forEach(g=>{const r={oil:lrOil(g.oil),seed:kgFix(g.seed_kg),before:kgFix(g.before_kg),after:kgFix(g.after_kg),khal:kgFix(g.khal_kg)};const ok=kgFix(g.oil_kg);if(r.after===''&&ok!=='')r.after=r2((r.before===''?tare():+r.before)+ok);if(ok!==''&&grgMade(r)!=null&&Math.abs(grgMade(r)-ok)>0.05)B.unsure.push(`Ghani ${B.runs.length+1}: oil written ${ok} kg, but after − before is ${grgMade(r)} kg`);if(r.oil||r.seed!==''||r.after!=='')B.runs.push(r)});
+ T(o.ghani).forEach(g=>{const r={oil:lrOil(g.oil),seed:kgFix(g.seed_kg),before:kgFix(g.before_kg),after:kgFix(g.after_kg),khal:kgFix(g.khal_kg)};const ok=kgFix(g.oil_kg);if(r.after===''&&ok!=='')r.after=r2((r.before===''?tare():+r.before)+ok);if(ok!==''&&grgMade(r)!=null&&Math.abs(grgMade(r)-ok)>0.05)B.unsure.push(`Ghani ${B.runs.length+1}: oil written ${ok} kg, but after − before is ${grgMade(r)} kg`);if(r.oil||r.seed!==''||r.after!==''){const n=B.runs.length;if(n>1&&hasV(r.seed)&&g.before_kg==null&&g.after_kg==null&&Math.abs(r.seed-B.runs.reduce((a,x)=>a+(+x.seed||0),0))<0.06)B.unsure.push(`Last ghani line (${r.seed} kg) is the total of the lines above — left out`);else B.runs.push(r)}});
  T(o.filled).forEach(f=>{if(!(+f.qty>0))return;const p=lrPid(lrOil(f.oil),f.size);if(p)B.pack.push({pid:p,qty:+f.qty});else B.unread.push(`Filled: ${f.oil||'?'} ${f.size||''} × ${f.qty}`)});
  const e=o.empty||{};LR_EB.forEach(z=>{if(lrN(e[z])!=='')B.eb[z]=lrN(e[z])});
  T(o.received).forEach(x=>{const q=lrN(x.qty);if(x.what==='seed'&&lrOil(x.oil))B.inn.push({kind:'seed',oil:lrOil(x.oil),size:'1 LTR',qty:q===''?'':x.unit==='quintal'?r2(q*100):q,from:x.from||''});else if(x.what==='bottle'&&LR_EB.includes(x.size))B.inn.push({kind:'eb',oil:(D.oils||[])[0],size:x.size,qty:q,from:x.from||''});else B.unread.push('Received: '+(x.text||'?')+(q!==''?' × '+q:''))});
  const H={lata:'L',mam:'P',sir:'D',online:'UPI',credit:'CREDIT'};
- T(o.sales).forEach(s=>{const p=D.products.find(x=>x.id===s.pid);if(!p&&!s.text&&!(+s.total>0))return;const pid=D.parties.some(x=>x.id===s.party_id&&x.id!=='counter'&&x.id!=='amazon')?s.party_id:'counter';const q=+s.qty>0?+s.qty:1;let rt=+s.rate>0?r2(+s.rate):+s.total>0?r2(s.total/q):0;const nr=!rt;if(!rt&&p)rt=pid==='counter'?counterRate(p.id):autoRate(p.id,pid).rate;const pay=H[String(s.paid||'').toLowerCase()];
+ T(o.sales).forEach(s=>{let p=D.products.find(x=>x.id===s.pid);if(!p&&/khal|खल|cake/i.test(s.text||'')){const os=[...new Set(B.runs.map(r=>r.oil).filter(Boolean))];if(os.length===1)p=D.products.find(x=>x.id==='kh_'+os[0].replace(/\W/g,''));if(p)B.unsure.push('Khal sale: the kind of khal is not written — '+p.name+' taken from the ghani of the day')}if(!p&&!s.text&&!(+s.total>0))return;const pid=D.parties.some(x=>x.id===s.party_id&&x.id!=='counter'&&x.id!=='amazon')?s.party_id:'counter';const q=+s.qty>0?+s.qty:1;let rt=+s.rate>0?r2(+s.rate):+s.total>0?r2(s.total/q):0;const nr=!rt;if(!rt&&p)rt=pid==='counter'?counterRate(p.id):autoRate(p.id,pid).rate;const pay=H[String(s.paid||'').toLowerCase()];
   B.sales.push({pid:p?p.id:'',text:p?'':String(s.text||''),qty:q,rate:rt,wt:+s.total>0?+s.total:'',pay:pay||(pid!=='counter'?'CREDIT':'L'),payG:!pay,rateG:nr,cname:String(s.customer||'').trim(),cphone:phFix(s.phone),partyId:pid})});
  const c=o.cash||{};Object.assign(B.cash,{open:lrN(c.opening),got:lrN(c.got),exp:lrN(c.expense),expFor:String(c.expense_for||''),sir:lrN(c.to_sir),mam:lrN(c.to_mam),count:lrN(c.counted),reason:/^(ok|okay|ठीक|-|nil|none)\.?$/i.test(String(c.reason||'').trim())?'':String(c.reason||'')});
  lr=B;lrInit()}
